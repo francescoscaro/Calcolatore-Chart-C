@@ -1,29 +1,38 @@
 <!DOCTYPE html><html lang="it"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Calcolatore Chart C: pesi, momenti e baricentri con variazioni IN/OUT. Strumento di supporto: fanno fede i documenti ufficiali.">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
-<meta name="apple-mobile-web-app-title" content="Chart C"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#1b7f4b">
+<meta name="apple-mobile-web-app-title" content="Chart C"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#1b7f4b" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#111418" media="(prefers-color-scheme: dark)">
 <title>Calcolatore Chart C</title>
 <style>
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-body{margin:0 auto;padding:14px;max-width:720px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f5f7;color:#1a1a1a}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation;-webkit-tap-highlight-color:transparent;background:var(--bg)}
+:root{color-scheme:light dark;--bg:#f4f5f7;--text:#1a1a1a;--card:#fff;--border:#d5d8de;--muted:#555;--label:#444;--input-border:#8a90a0;--input-bg:#fff;--input-text:#1a1a1a;--pm-bg:#eef1f7;--pm-text:#1a1a1a;--primary:#1b7f4b;--danger:#c0392b;--tile:#f1f6f3;--tile-strong:#dff1e7;--tile-text:#111;--err:#b00020;--warn:#a15c00;--note:#555;--focus:#1b7f4b;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#111418;--text:#e9edf2;--card:#1a1f26;--border:#303845;--muted:#aab3c0;--label:#c5ccd8;--input-border:#5b6577;--input-bg:#12171d;--input-text:#f2f5f9;--pm-bg:#263040;--pm-text:#f2f5f9;--primary:#1b7f4b;--danger:#c0392b;--tile:#1f2a25;--tile-strong:#1d3a2c;--tile-text:#f2f5f9;--err:#ff8a8a;--warn:#f0b45a;--note:#aab3c0;--focus:#6fd99e}}
+body{margin:0 auto;padding:14px;max-width:720px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
 h1{font-size:20px;margin:0 0 4px}h2{font-size:16px;margin:0 0 6px}h3{font-size:15px;margin:0}
-.card{background:#fff;border:1px solid #d5d8de;border-radius:10px;padding:12px;margin:12px 0}
-.help,.sub{font-size:13px;color:#555;margin:0 0 10px;line-height:1.4}.sub{margin:10px 0 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.full{grid-column:1/-1}
-.f label{display:block;font-size:12px;color:#444;margin-bottom:3px}
-.iw{display:flex;gap:4px}.iw input{flex:1;min-width:0;font-size:16px;padding:10px;border:1px solid #8a90a0;border-radius:6px}
-.pm{width:44px;font-size:18px;border:1px solid #8a90a0;border-radius:6px;background:#eef1f7}
-.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.seg{display:flex;gap:8px;margin-bottom:10px}.seg button{flex:1;padding:13px;font-size:18px;font-weight:700;border:2px solid #8a90a0;border-radius:8px;background:#fff;color:#333}
-.seg .on.in{background:#1b7f4b;color:#fff;border-color:#1b7f4b}.seg .on.out{background:#c0392b;color:#fff;border-color:#c0392b}
-.res{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
-.t{background:#f1f6f3;border-radius:6px;padding:6px 8px;font-size:12px;color:#333}.t b{display:block;font-size:16px;color:#111;word-break:break-all}
-.big .t{background:#dff1e7}.big .t b{font-size:21px}
-.err{color:#b00020;font-weight:600;font-size:14px;margin-top:8px}.warn{color:#a15c00;font-size:13px;margin-top:6px}.note{color:#555;font-size:12px;margin-top:6px}
-button{font-family:inherit}button.main{width:100%;padding:15px;font-size:17px;font-weight:700;background:#1b7f4b;color:#fff;border:0;border-radius:8px}
-button.sec{padding:9px 14px;font-size:14px;border:1px solid #8a90a0;border-radius:8px;background:#fff}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px;margin:12px 0}
+.help,.sub{font-size:13px;color:var(--muted);margin:0 0 10px;line-height:1.4}.sub{margin:10px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.full{grid-column:1/-1}
+.f{min-width:0}.f label{display:block;font-size:12px;color:var(--label);margin-bottom:3px}
+.iw{display:flex;gap:4px;min-width:0}.iw input{flex:1;min-width:0;width:0;min-height:44px;font-size:16px;padding:10px;border:1px solid var(--input-border);border-radius:6px;background:var(--input-bg);color:var(--input-text)}
+.pm{width:44px;min-width:44px;min-height:44px;font-size:18px;border:1px solid var(--input-border);border-radius:6px;background:var(--pm-bg);color:var(--pm-text)}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
+.seg{display:flex;gap:8px;margin-bottom:10px}.seg button{flex:1;min-height:48px;padding:13px;font-size:18px;font-weight:700;border:2px solid var(--input-border);border-radius:8px;background:var(--card);color:var(--text)}
+.seg .on.in{background:var(--primary);color:#fff;border-color:var(--primary)}.seg .on.out{background:var(--danger);color:#fff;border-color:var(--danger)}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+.t{background:var(--tile);border-radius:6px;padding:6px 8px;font-size:12px;color:var(--text)}.t b{display:block;font-size:16px;color:var(--tile-text);word-break:break-all}
+.big .t{background:var(--tile-strong)}.big .t b{font-size:21px}
+.err{color:var(--err);font-weight:600;font-size:14px;margin-top:8px}.warn{color:var(--warn);font-size:13px;margin-top:6px}.note{color:var(--note);font-size:12px;margin-top:6px}
+button{font-family:inherit;touch-action:manipulation}
+button:active,.seg button:active,.pm:active{filter:brightness(.92)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+button.main{width:100%;min-height:48px;padding:15px;font-size:17px;font-weight:700;background:var(--primary);color:#fff;border:0;border-radius:8px}
+button.sec{min-height:44px;min-width:44px;padding:9px 14px;font-size:14px;border:1px solid var(--input-border);border-radius:8px;background:var(--card);color:var(--text)}
 #reset{width:100%;margin:6px 0 24px;padding:12px;font-size:15px}
+@media (max-width:359px){.grid{grid-template-columns:1fr}.res{grid-template-columns:1fr}}
 </style></head><body>
 <h1>Calcolatore Chart C</h1>
 <p class="help">Pesi, momenti e baricentri con variazioni IN/OUT. Strumento di supporto: fanno fede i documenti ufficiali.</p>
@@ -32,62 +41,89 @@ button.sec{padding:9px 14px;font-size:14px;border:1px solid #8a90a0;border-radiu
 <p class="help">Per ogni variazione scegli IN (aggiunge) oppure OUT (rimuove) e inserisci WGT, LONG MOMENT e, se disponibile, LATERAL MOMENT presenti nel Form A.<br><b>Attenzione:</b> riporta fedelmente i valori positivi o negativi (+/−) così come sono sul Form A. Il tasto ± cambia il segno.</p>
 <div id="rows"></div>
 <button type="button" class="main" id="add">+ Aggiungi variazione</button>
-<div class="card" style="margin-top:18px"><h2>3 · Risultati</h2><p class="help">Trascrivi questi valori nella stessa riga della Chart C ufficiale, sezione BASIC WEIGHT, MOMENT &amp; COG.</p><div id="fin"></div></div>
+<div class="card" style="margin-top:18px"><h2>3 · Risultati</h2><p class="help">Trascrivi questi valori nella stessa riga della Chart C ufficiale, sezione BASIC WEIGHT, MOMENT &amp; COG.</p><div id="fin" aria-live="polite"></div></div>
 <button type="button" class="sec" id="reset">Azzera tutto</button>
 <script>
-function num(s){s=String(s==null?'':s).trim().replace(',','.');if(s===''||s==='-')return null;var n=Number(s);return isNaN(n)?NaN:n}
-function ok(v){return v!==null&&!isNaN(v)}
+var LIMIT=1e9,STORAGE_KEY='chartC_bozza_v1';
+function num(s){
+ s=String(s==null?'':s).replace(/[\u00a0\u202f\u2009\u2007 ]/g,'').replace(/[\u2212\u2013]/g,'-').trim();
+ if(s===''||s==='-')return null;
+ var dot=s.indexOf('.')!==-1,comma=s.indexOf(',')!==-1;
+ if(dot&&comma){s=s.replace(/\./g,'').replace(',','.')}
+ else if(comma){
+  if((s.match(/,/g)||[]).length>1&&/^-?\d{1,3}(,\d{3})+$/.test(s))s=s.replace(/,/g,'');else s=s.replace(',','.')}
+ else if((s.match(/\./g)||[]).length>1&&/^-?\d{1,3}(\.\d{3})+$/.test(s)){s=s.replace(/\./g,'')}
+ var n=Number(s);
+ if(!Number.isFinite(n)||Math.abs(n)>LIMIT)return NaN;
+ return n
+}
+function isMissing(v){var t=String(v==null?'':v).trim();return t===''||t==='-'||t==='\u2212'||t==='\u2013'}
+function ok(v){return v!==null&&Number.isFinite(v)}
 function calc(b,rows){
- var W=num(b.w),M=num(b.m),L=num(b.l),BL=num(b.bl);
- if(!ok(W)||!ok(M))return{err:'Inserisci almeno peso e momento longitudinale della base.'};
- if(W===0)return{err:'Il peso della base non può essere zero.'};
- var cur={w:W,m:M,l:ok(L)?L:null,bl:ok(BL)?BL:null,sta:M/W};
+ var W=num(b.w),M=num(b.m),S=num(b.sta),L=num(b.l),B=num(b.bl),errs=[];
+ if(isMissing(b.w))errs.push('Inserisci il BASIC WEIGHT.');
+ else if(!ok(W))errs.push('BASIC WEIGHT non valido.');
+ else if(W<=0)errs.push('Il BASIC WEIGHT deve essere maggiore di zero.');
+ if(isMissing(b.m))errs.push('Inserisci il BASIC LONG MOMENT.');
+ else if(!ok(M))errs.push('BASIC LONG MOMENT non valido.');
+ if(!isMissing(b.sta)&&!ok(S))errs.push('BASIC STA CG non valido.');
+ if(!isMissing(b.l)&&!ok(L))errs.push('BASIC LATERAL MOMENT non valido.');
+ if(!isMissing(b.bl)&&!ok(B))errs.push('BASIC BL CG non valido.');
+ if(errs.length)return{err:errs.join(' ')};
+ var cur={w:W,m:M,l:ok(L)?L:null,bl:ok(B)?B:null,sta:M/W};
  var steps=[],last=-1,stop=false,stopAt=-1;
  for(var i=0;i<rows.length;i++){var r=rows[i];
-  var empty=!r.mode&&!String(r.w).trim()&&!String(r.m).trim()&&!String(r.l).trim();
+  var empty=!r.mode&&isMissing(r.w)&&isMissing(r.m)&&isMissing(r.l);
   if(empty){steps.push(null);continue}
   if(stop){steps.push({skip:true});continue}
   var w=num(r.w),m=num(r.m),l=num(r.l),e=null;
   if(!r.mode)e='Scegli IN oppure OUT.';
-  else if(!ok(w))e='Compila il peso (WGT).';
-  else if(!ok(m))e='Compila il momento longitudinale (LONG MOMENT).';
-  else if(l!==null&&isNaN(l))e='Momento laterale non valido.';
+  else if(isMissing(r.w))e='Compila il peso (WGT).';
+  else if(!ok(w))e='Peso (WGT) non valido.';
+  else if(isMissing(r.m))e='Compila il momento longitudinale (LONG MOMENT).';
+  else if(!ok(m))e='Momento longitudinale (LONG MOMENT) non valido.';
+  else if(l!==null&&!ok(l))e='Momento laterale non valido.';
   if(e){steps.push({err:e});stop=true;stopAt=i;continue}
   var sg=r.mode==='IN'?1:-1,n={w:cur.w+sg*w,m:cur.m+sg*m};
+  if(!Number.isFinite(n.w)||!Number.isFinite(n.m)){steps.push({err:'Valori fuori intervallo: controlla i dati inseriti.'});stop=true;stopAt=i;continue}
+  if(!(n.w>0)){steps.push({err:'Peso cumulato non valido: dopo la variazione il peso deve essere maggiore di zero.'});stop=true;stopAt=i;continue}
   n.l=(l===null)?cur.l:((cur.l===null?0:cur.l)+sg*l);
-  n.sta=n.w===0?null:n.m/n.w;
-  n.bl=(n.l!==null&&n.w!==0)?n.l/n.w:cur.bl;
+  if(n.l!==null&&!Number.isFinite(n.l)){steps.push({err:'Momento laterale fuori intervallo: controlla i dati inseriti.'});stop=true;stopAt=i;continue}
+  n.sta=n.m/n.w;
+  n.bl=(n.l!==null)?n.l/n.w:cur.bl;
   cur=n;steps.push(n);last=i}
  return{steps:steps,final:cur,last:last,stopAt:stopAt}}
-
 var base={w:'',m:'',sta:'',l:'',bl:''},rows=[mk(),mk(),mk()],armed=false;
 function mk(){return{mode:'',w:'',m:'',l:''}}
 function $(i){return document.getElementById(i)}
-function fmt(v){return v===null||v===undefined||isNaN(v)?'—':v.toLocaleString('it-IT',{minimumFractionDigits:3,maximumFractionDigits:3})}
-function esc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
-function fld(lab,val,p,full){return '<div class="f'+(full?' full':'')+'"><label>'+lab+'</label><div class="iw"><input inputmode="decimal" autocomplete="off" autocorrect="off" data-p="'+p+'" value="'+esc(val)+'"><button type="button" class="pm" aria-label="cambia segno">±</button></div></div>'}
+function fmt(v){return v===null||v===undefined||!Number.isFinite(v)?'—':v.toLocaleString('it-IT',{minimumFractionDigits:3,maximumFractionDigits:3})}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function fld(lab,val,p,full){var id='f-'+p.replace(/\./g,'-');return '<div class="f'+(full?' full':'')+'"><label for="'+id+'">'+lab+'</label><div class="iw"><input id="'+id+'" inputmode="decimal" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" maxlength="16" data-p="'+p+'" value="'+esc(val)+'"><button type="button" class="pm" aria-label="Cambia segno">±</button></div></div>'}
 function tiles(s){return '<div class="res"><div class="t">Peso (WGT) kg<b>'+fmt(s.w)+'</b></div><div class="t">Momento long. kg·mm<b>'+fmt(s.m)+'</b></div><div class="t">STA CG mm<b>'+(s.sta===null?'PESO ZERO':fmt(s.sta))+'</b></div><div class="t">Momento lat. kg·mm<b>'+fmt(s.l)+'</b></div><div class="t">BL CG mm<b>'+fmt(s.bl)+'</b></div></div>'}
-function drawBase(){$('base').innerHTML='<div class="grid">'+fld('BASIC WEIGHT kg',base.w,'b.w')+fld('BASIC LONG MOMENT kg·mm',base.m,'b.m')+fld('BASIC STA CG mm',base.sta,'b.sta')+fld('BASIC LATERAL MOMENT kg·mm',base.l,'b.l')+fld('BASIC BL CG mm',base.bl,'b.bl')+'</div><div id="bc"></div>'}
-function drawRows(){var h='';rows.forEach(function(r,i){h+='<div class="card"><div class="hd"><h3>Variazione '+(i+1)+'</h3><button type="button" class="sec del" data-i="'+i+'">Elimina</button></div><div class="seg"><button type="button" data-i="'+i+'" data-m="IN" class="in'+(r.mode==='IN'?' on':'')+'">IN</button><button type="button" data-i="'+i+'" data-m="OUT" class="out'+(r.mode==='OUT'?' on':'')+'">OUT</button></div><div class="grid">'+fld('WGT kg',r.w,'r.'+i+'.w')+fld('LONG MOMENT kg·mm',r.m,'r.'+i+'.m')+fld('LATERAL MOMENT kg·mm (se disponibile)',r.l,'r.'+i+'.l',1)+'</div><div id="rr'+i+'"></div></div>'});$('rows').innerHTML=h;update()}
+function drawBase(){$('base').innerHTML='<div class="grid">'+fld('BASIC WEIGHT kg',base.w,'b.w')+fld('BASIC LONG MOMENT kg·mm',base.m,'b.m')+fld('BASIC STA CG mm',base.sta,'b.sta')+fld('BASIC LATERAL MOMENT kg·mm',base.l,'b.l')+fld('BASIC BL CG mm',base.bl,'b.bl')+'</div><div id="bc" aria-live="polite"></div>'}
+function drawRows(){var h='';rows.forEach(function(r,i){h+='<div class="card"><div class="hd"><h3>Variazione '+(i+1)+'</h3><button type="button" class="sec del" data-i="'+i+'" aria-label="Elimina variazione '+(i+1)+'">Elimina</button></div><div class="seg" role="group" aria-label="Tipo variazione '+(i+1)+'"><button type="button" data-i="'+i+'" data-m="IN" class="in'+(r.mode==='IN'?' on':'')+'" aria-pressed="'+(r.mode==='IN')+'">IN</button><button type="button" data-i="'+i+'" data-m="OUT" class="out'+(r.mode==='OUT'?' on':'')+'" aria-pressed="'+(r.mode==='OUT')+'">OUT</button></div><div class="grid">'+fld('WGT kg',r.w,'r.'+i+'.w')+fld('LONG MOMENT kg·mm',r.m,'r.'+i+'.m')+fld('LATERAL MOMENT kg·mm (se disponibile)',r.l,'r.'+i+'.l',1)+'</div><div id="rr'+i+'"></div></div>'});$('rows').innerHTML=h;update()}
 function update(){
  var R=calc(base,rows),bc='',W=num(base.w),M=num(base.m),L=num(base.l),S=num(base.sta),B=num(base.bl);
- if(ok(W)&&ok(M)&&W!==0&&ok(S)){var d=Math.abs(S-M/W);bc+='<div class="'+(d>1?'warn':'note')+'">STA CG inserito '+fmt(S)+' · calcolato (momento ÷ peso) '+fmt(M/W)+' · differenza '+fmt(d)+' mm'+(d>1?' — controlla i valori inseriti':'')+'</div>'}
- if(ok(W)&&ok(L)&&W!==0&&ok(B)){var e=Math.abs(B-L/W);bc+='<div class="'+(e>1?'warn':'note')+'">BL CG inserito '+fmt(B)+' · calcolato (momento laterale ÷ peso) '+fmt(L/W)+' · differenza '+fmt(e)+' mm'+(e>1?' — controlla i valori inseriti':'')+'</div>'}
+ if(ok(W)&&W>0&&ok(M)&&ok(S)){var d=Math.abs(S-M/W);bc+='<div class="'+(d>1?'warn':'note')+'">STA CG inserito '+fmt(S)+' · calcolato (momento ÷ peso) '+fmt(M/W)+' · differenza '+fmt(d)+' mm'+(d>1?' — controlla i valori inseriti':'')+'</div>'}
+ if(ok(W)&&W>0&&ok(L)&&ok(B)){var e=Math.abs(B-L/W);bc+='<div class="'+(e>1?'warn':'note')+'">BL CG inserito '+fmt(B)+' · calcolato (momento laterale ÷ peso) '+fmt(L/W)+' · differenza '+fmt(e)+' mm'+(e>1?' — controlla i valori inseriti':'')+'</div>'}
  if($('bc'))$('bc').innerHTML=bc;
  var f=$('fin');
- if(R.err){f.innerHTML='<div class="err">'+R.err+'</div>';rows.forEach(function(_,i){var x=$('rr'+i);if(x)x.innerHTML=''});return}
- rows.forEach(function(_,i){var s=R.steps[i],x=$('rr'+i);if(!x)return;x.innerHTML=!s?'':s.skip?'<div class="note">In attesa: correggi la variazione precedente.</div>':s.err?'<div class="err">'+s.err+'</div>':'<div class="sub">Totali dopo questa variazione</div>'+tiles(s)});
+ if(R.err){f.innerHTML='<div class="err">'+esc(R.err)+'</div>';rows.forEach(function(_,i){var x=$('rr'+i);if(x)x.innerHTML=''});return}
+ rows.forEach(function(_,i){var s=R.steps[i],x=$('rr'+i);if(!x)return;x.innerHTML=!s?'':s.skip?'<div class="note">In attesa: correggi la variazione precedente.</div>':s.err?'<div class="err">'+esc(s.err)+'</div>':'<div class="sub">Totali dopo questa variazione</div>'+tiles(s)});
  var h='';
- if(R.stopAt>=0)h+='<div class="warn">Il risultato si ferma '+(R.last>=0?'alla variazione '+(R.last+1):'alla base')+': la variazione '+(R.stopAt+1)+' è incompleta.</div>';
+ if(R.stopAt>=0)h+='<div class="warn">Il risultato si ferma '+(R.last>=0?'alla variazione '+(R.last+1):'alla base')+': la variazione '+(R.stopAt+1)+' è incompleta o non valida.</div>';
  else if(R.last<0)h+='<div class="note">Nessuna variazione inserita: sono mostrati i valori della base.</div>';
  f.innerHTML=h+'<div class="big">'+tiles(R.final)+'</div>'}
-document.addEventListener('input',function(ev){var p=ev.target.getAttribute&&ev.target.getAttribute('data-p');if(!p)return;var a=p.split('.');if(a[0]==='b')base[a[1]]=ev.target.value;else rows[+a[1]][a[2]]=ev.target.value;update()});
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({base:base,rows:rows}))}catch(e){}}
+function load(){try{var raw=localStorage.getItem(STORAGE_KEY);if(!raw)return false;var d=JSON.parse(raw);if(!d||typeof d!=='object'||!d.base||!Array.isArray(d.rows))return false;var b=d.base;base={w:String(b.w==null?'':b.w),m:String(b.m==null?'':b.m),sta:String(b.sta==null?'':b.sta),l:String(b.l==null?'':b.l),bl:String(b.bl==null?'':b.bl)};rows=d.rows.filter(function(r){return r&&typeof r==='object'}).map(function(r){return{mode:(r.mode==='IN'||r.mode==='OUT')?r.mode:'',w:String(r.w==null?'':r.w),m:String(r.m==null?'':r.m),l:String(r.l==null?'':r.l)}});if(!rows.length)rows=[mk(),mk(),mk()];return true}catch(e){return false}}
+document.addEventListener('input',function(ev){var p=ev.target.getAttribute&&ev.target.getAttribute('data-p');if(!p)return;var a=p.split('.');if(a[0]==='b')base[a[1]]=ev.target.value;else rows[+a[1]][a[2]]=ev.target.value;update();save()});
+document.addEventListener('keydown',function(ev){if(ev.key!=='Enter')return;var t=ev.target;if(!t.getAttribute||!t.getAttribute('data-p'))return;ev.preventDefault();var ins=Array.prototype.slice.call(document.querySelectorAll('input[data-p]'));var k=ins.indexOf(t);if(k>=0&&k<ins.length-1)ins[k+1].focus();else if(k===ins.length-1)t.blur()});
 document.addEventListener('click',function(ev){var t=ev.target;
  if(t.classList.contains('pm')){var i=t.previousElementSibling;i.value=i.value.charAt(0)==='-'?i.value.slice(1):'-'+i.value;i.dispatchEvent(new Event('input',{bubbles:true}));return}
- if(t.hasAttribute('data-m')){rows[+t.getAttribute('data-i')].mode=t.getAttribute('data-m');drawRows();return}
- if(t.classList.contains('del')){rows.splice(+t.getAttribute('data-i'),1);if(!rows.length)rows.push(mk());drawRows();return}
- if(t.id==='add'){rows.push(mk());drawRows();window.scrollTo(0,document.body.scrollHeight);return}
- if(t.id==='reset'){if(!armed){armed=true;t.textContent='Sicuro? Tocca di nuovo per cancellare tutto';return}armed=false;t.textContent='Azzera tutto';base={w:'',m:'',sta:'',l:'',bl:''};rows=[mk(),mk(),mk()];drawBase();drawRows()}});
-drawBase();drawRows();
-
+ if(t.hasAttribute('data-m')){var ri=+t.getAttribute('data-i');rows[ri].mode=t.getAttribute('data-m');Array.prototype.forEach.call(t.parentElement.querySelectorAll('button[data-m]'),function(btn){var on=btn.getAttribute('data-m')===rows[ri].mode;btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on?'true':'false')});update();save();return}
+ if(t.classList.contains('del')){rows.splice(+t.getAttribute('data-i'),1);if(!rows.length)rows.push(mk());drawRows();save();return}
+ if(t.id==='add'){rows.push(mk());drawRows();save();window.scrollTo(0,document.body.scrollHeight);return}
+ if(t.id==='reset'){if(!armed){armed=true;t.textContent='Sicuro? Tocca di nuovo per cancellare tutto';return}armed=false;t.textContent='Azzera tutto';base={w:'',m:'',sta:'',l:'',bl:''};rows=[mk(),mk(),mk()];try{localStorage.removeItem(STORAGE_KEY)}catch(e){}drawBase();drawRows()}});
+load();drawBase();drawRows();
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(function(){})})}
 </script></body></html>

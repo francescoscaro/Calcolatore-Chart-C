@@ -1,1 +1,18 @@
-{"name":"Calcolatore Chart C","short_name":"Chart C","start_url":".","display":"standalone","background_color":"#f4f5f7","theme_color":"#1b7f4b","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]}
+{
+  "name": "Calcolatore Chart C",
+  "short_name": "Chart C",
+  "description": "Calcolatore Chart C: pesi, momenti e baricentri con variazioni IN/OUT. Strumento di supporto: fanno fede i documenti ufficiali.",
+  "lang": "it",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f5f7",
+  "theme_color": "#1b7f4b",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-192-maskable.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
