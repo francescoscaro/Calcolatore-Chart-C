@@ -1,4 +1,4 @@
-const CACHE='chartc-v2';
+const CACHE='chartc-v3';
 const ASSETS=[
   './',
   './index.html',

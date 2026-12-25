@@ -13,13 +13,13 @@ Web-app per il calcolo di pesi, momenti e baricentri (STA CG e BL CG) con variaz
 - **Riordino e modifica:** ↑ / ↓ per spostare una variazione, “Duplica” per copiarla, “Elimina” (con doppio tocco di conferma se la riga è compilata).
 - **Tastiera:** Invio passa al campo successivo; sull'ultimo campo (Descrizione dell'ultima variazione) aggiunge una nuova variazione.
 - **Risultati cumulativi e finali:** peso, momento longitudinale, STA CG, momento laterale, BL CG dopo ogni variazione e risultato finale.
-- **Riepilogo Chart C compilata:** modulo Chart C ricostruito in HTML/SVG con gli stessi campi e le stesse diciture, compilato con base, variazioni (N. item nella colonna IN/OUT, descrizione, carico, totali cumulativi) e paginazione automatica (23 righe per pagina). S/N, REGISTRATION MARKS e SIGNAT. restano da compilare a mano.
-- **Salva, esporta, stampa:** esporta/importa la bozza in JSON, copia il riepilogo testuale, genera un foglio pulito per stampa/PDF.
+- **Riepilogo Chart C compilata:** modulo Chart C ricostruito in HTML/SVG con gli stessi campi e le stesse diciture, compilato con base, variazioni (N. item nella colonna IN/OUT, descrizione, carico, totali cumulativi) e paginazione automatica (23 righe per pagina). S/N, REGISTRATION MARKS e SIGNAT. restano da compilare a mano. Su telefono, per una lettura agevole, gli stessi campi sono disposti in schede; su schermi più larghi compare il modulo esteso.
+- **Salva, esporta, stampa:** esporta/importa la bozza in JSON, copia il riepilogo testuale; «Stampa / PDF» su computer apre la stampa del browser (con foglio dedicato), da telefono genera un PDF riepilogativo da stampare, salvare o condividere (su iPhone tramite il menu Condividi, su Android tramite il menu di condivisione o il download).
 - **Le mie schede:** salva più configurazioni con un nome nel browser e riaprile quando vuoi.
 - **I miei item:** libreria locale facoltativa (etichetta + WGT + momenti) richiamabile con “+ IN” / “+ OUT”.
 - **Guida Chart C:** guida in tre passi con glossario ed esempio guidato a numeri fittizi, caricabile nel calcolatore con un tocco.
 - **Controlli:** verifica di coerenza tra STA CG / BL CG inseriti e quelli calcolati (soglia 1 mm, non bloccante); errori campo per campo; il calcolo si ferma alla prima riga non valida; peso cumulato sempre maggiore di zero; valori non validi o fuori intervallo.
-- **Versione e offline:** versione visibile e stato Online/Offline; funziona offline dopo il primo caricamento (service worker, cache `chartc-v2`).
+- **Versione e offline:** versione visibile e stato Online/Offline; funziona offline dopo il primo caricamento (service worker, cache `chartc-v3`).
 - **Tema e installazione:** tema chiaro/scuro automatico; installabile come app su iPhone/iPad (Safari) e Android (Chrome).
 - **Salvataggio automatico:** la bozza corrente è salvata nel browser (`localStorage`); “Azzera tutto” cancella la bozza ma conserva schede e item.
 
@@ -38,7 +38,7 @@ Web-app per il calcolo di pesi, momenti e baricentri (STA CG e BL CG) con variaz
 
 - `index.html` – applicazione completa (HTML, CSS, JavaScript; include il modulo Chart C ricostruito in SVG).
 - `manifest.webmanifest` – configurazione PWA e icone.
-- `sw.js` – service worker per l'uso offline (cache `chartc-v2`).
+- `sw.js` – service worker per l'uso offline (cache `chartc-v3`).
 - `icon-*.png` – icone app (incluse le versioni `maskable` per Android).
 
 ## Privacy

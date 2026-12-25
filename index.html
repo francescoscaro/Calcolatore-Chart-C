@@ -68,6 +68,36 @@ button:disabled{opacity:.4}
 .cc-small{font-size:0.76cqw}
 .cc-noitem{font-size:0.64cqw;font-weight:700;color:#5a6b8c}
 .cc-page{justify-content:flex-start;padding-left:0.5cqw;font-size:0.95cqw}
+.only-m{display:none}
+.mc{display:none;margin-top:8px}
+.mc-page{border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--card)}
+.mc-page+.mc-page{margin-top:10px}
+.mc-top{padding:8px 10px;background:var(--tile);border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 8px}
+.mc-top b{font-size:11.5px;letter-spacing:.02em;line-height:1.25}
+.mc-top span{font-size:11.5px;font-weight:700;white-space:nowrap;color:var(--muted)}
+.mc-row{padding:9px 10px;border-top:1px solid var(--border)}
+.mc-top+.mc-row{border-top:0}
+.mc-r1{display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px;line-height:1.25}
+.mc-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.03em}
+.mc-in{background:var(--inbg);color:var(--intext)}
+.mc-out{background:var(--outbg);color:var(--outtext)}
+.mc-num{font-size:12px;font-weight:700;color:var(--text)}
+.mc-num.muted{color:var(--muted);font-weight:600}
+.mc-date{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.mc-desc{font-size:14px;font-weight:700;line-height:1.3;margin:5px 0 0;overflow-wrap:anywhere;color:var(--text)}
+.mc-base .mc-desc{font-style:italic;font-weight:600;font-size:13px;color:var(--muted);margin:0}
+.mc-grp{margin-top:8px}
+.mc-gl{font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.mc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.mc-kv{background:var(--tile);border-radius:6px;padding:4px 7px;min-width:0}
+.mc-kv.wide{grid-column:1/-1}
+.mc-kv span{display:block;font-size:10px;line-height:1.25;color:var(--muted);overflow-wrap:anywhere}
+.mc-kv b{display:block;font-size:13px;line-height:1.3;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:799px),(hover:none) and (pointer:coarse){
+ .sheetwrap{display:none}
+ .mc{display:block}
+ .only-m{display:inline}
+}
 .example{background:var(--tile);border-radius:8px;padding:10px 12px;margin:8px 0;font-size:14px}
 .bullets{font-size:14px;line-height:1.5;margin:6px 0 10px;padding-left:20px}
 ul.bullets li{margin:3px 0}
@@ -75,7 +105,7 @@ ul.bullets li{margin:3px 0}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1f2937;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:90vw;text-align:center}
 #toast.on{opacity:1}
 #printSheet{display:none}
-@media (max-width:359px){.grid{grid-template-columns:1fr}.res{grid-template-columns:1fr}}
+@media (max-width:359px){.grid{grid-template-columns:1fr}.res{grid-template-columns:1fr}.mc-grid{grid-template-columns:1fr}.mc-kv.wide{grid-column:auto}}
 @media print{
  #appui,#toast{display:none!important}
  #printSheet{display:block!important}
@@ -92,7 +122,7 @@ ul.bullets li{margin:3px 0}
 }
 </style></head><body>
 <div id="appui">
-<div class="topbar"><span class="pill" id="verPill" title="Versione dell'app">v2.0</span><span class="pill" id="netState" aria-live="polite">● Online</span></div>
+<div class="topbar"><span class="pill" id="verPill" title="Versione dell'app">v2.1</span><span class="pill" id="netState" aria-live="polite">● Online</span></div>
 <h1>Calcolatore Chart C</h1>
 <p class="help">Pesi, momenti e baricentri con variazioni IN/OUT. Strumento di supporto: fanno fede i documenti ufficiali.</p>
 <div class="tabs" role="tablist"><button type="button" class="tab on" data-tab="calc" role="tab" aria-selected="true">Calcolatore</button><button type="button" class="tab" data-tab="guida" role="tab" aria-selected="false">Guida Chart C</button></div>
@@ -117,7 +147,7 @@ ul.bullets li{margin:3px 0}
 <button type="button" class="sec" id="print">Stampa / PDF</button>
 </div>
 <input type="file" id="impFile" accept="application/json,.json" hidden>
-<p class="note">Tutto avviene sul dispositivo; i file li gestisci tu.</p></div>
+<p class="note">Tutto avviene sul dispositivo; i file li gestisci tu. Da computer «Stampa / PDF» apre la stampa del browser; da telefono genera un PDF da condividere, stampare o salvare.</p></div>
 
 <div class="card"><h2>6 · Le mie schede (salvate in locale)</h2>
 <p class="help">Salva più configurazioni con un nome (es. “Trasferimento truppe”, “SAR”) e riaprili quando vuoi. Restano solo in questo browser.</p>
@@ -192,7 +222,7 @@ ul.bullets li{margin:3px 0}
 </div>
 <div id="printSheet"></div>
 <script>
-var LIMIT=1e9,APP_VERSION='v2.0';
+var LIMIT=1e9,APP_VERSION='v2.1';
 var K_DRAFT='chartC_bozza_v1',K_SHEETS='chartC_schede_v1',K_ITEMS='chartC_items_v1';
 function num(s){
  s=String(s==null?'':s).replace(/[\u00a0\u202f\u2009\u2007 ]/g,'').replace(/[\u2212\u2013]/g,'-').trim();
@@ -338,14 +368,15 @@ function chartCSvg(){
  tx+='</g>';
  CC_SVG='<svg viewBox="0 200 2400 1334" width="2400" height="1334" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><rect x="0" y="200" width="2400" height="1334" fill="#fff"/>'+g+tx+'</svg>';
  return CC_SVG}
+function mcKV(k,v,cls){return '<div class="mc-kv'+(cls?' '+cls:'')+'"><span>'+esc(k)+'</span><b>'+esc(v)+'</b></div>'}
 function buildChartC(R){
  var el=$('chartC');if(!el)return;
  var valid=[];rows.forEach(function(r,i){var s=R.steps?R.steps[i]:null;if(s&&!s.skip&&!s.err&&s.w)valid.push({r:r,s:s})});
  var per=CC.rowsPerPage,rowStep=(CC.rowBottom-CC.rowTop)/per,total=1+valid.length,pages=Math.max(1,Math.ceil(total/per));
- var today=new Date().toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit',year:'2-digit'}),h='';
+ var today=new Date().toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit',year:'2-digit'}),h='',mh='';
  var warn=R.err?'<p class="warn">'+esc(R.err)+'</p>':(R.stopAt>=0?'<p class="warn">Calcolo incompleto: la variazione '+(R.stopAt+1)+' non è valida; nella Chart C sono riportate solo le righe valide.</p>':'');
  for(var p=0;p<pages;p++){
-  var items=ccCell(1972,2282,215,262,'Pagina '+(p+1)+' di '+pages,'cc-page');
+  var items=ccCell(1972,2282,215,262,'Pagina '+(p+1)+' di '+pages,'cc-page'),mrows='';
   for(var k=0;k<per;k++){
    var idx=p*per+k;if(idx>=total)break;
    var y0=CC.rowTop+idx*rowStep,y1=CC.rowTop+(idx+1)*rowStep;
@@ -358,6 +389,13 @@ function buildChartC(R){
     items+=ccCell(CC.cols.ewLong[0],CC.cols.ewLong[1],y0,y1,fmt(ok(M0)?M0:null),'cc-num cc-r cc-small');
     items+=ccCell(CC.cols.ewSta[0],CC.cols.ewSta[1],y0,y1,fmt(sta0),'cc-num cc-r');
     if(ok(L0)){items+=ccCell(CC.cols.ewLat[0],CC.cols.ewLat[1],y0,y1,fmt(L0),'cc-num cc-r cc-small');items+=ccCell(CC.cols.ewBl[0],CC.cols.ewBl[1],y0,y1,fmt(bl0),'cc-num cc-r')}
+    var mg0='<div class="mc-grp"><div class="mc-gl">Empty weight, moment &amp; CG</div><div class="mc-grid">'+
+     mcKV('WGT kg',fmt(ok(W0)?W0:null))+
+     mcKV('STA CG mm',fmt(sta0))+
+     mcKV('LONG MOMENT kg·mm',fmt(ok(M0)?M0:null),'wide');
+    if(ok(L0))mg0+=mcKV('LATERAL MOMENT kg·mm',fmt(L0))+mcKV('BL CG mm',fmt(bl0));
+    mg0+='</div></div>';
+    mrows+='<div class="mc-row mc-base"><div class="mc-desc">Base iniziale</div>'+mg0+'</div>';
     continue;
    }
    var v=valid[idx-1],r=v.r,s=v.s,sign=r.mode==='IN'?1:-1;
@@ -380,11 +418,28 @@ function buildChartC(R){
    items+=ccCell(CC.cols.ewLong[0],CC.cols.ewLong[1],y0,y1,fmt(s.m),'cc-num cc-r cc-small');
    items+=ccCell(CC.cols.ewSta[0],CC.cols.ewSta[1],y0,y1,fmt(s.sta),'cc-num cc-r');
    if(s.l!==null){items+=ccCell(CC.cols.ewLat[0],CC.cols.ewLat[1],y0,y1,fmt(s.l),'cc-num cc-r cc-small');items+=ccCell(CC.cols.ewBl[0],CC.cols.ewBl[1],y0,y1,fmt(s.bl),'cc-num cc-r')}
+   var itTxt=str(r.itemNo).trim(),hasIt=!!itTxt;
+   var mr1='<div class="mc-r1"><span class="mc-badge '+(r.mode==='IN'?'mc-in">IN':'mc-out">OUT')+'</span><span class="mc-num'+(hasIt?'':' muted')+'">'+esc(hasIt?'N° item '+itTxt:'N° ITEM')+'</span><span class="mc-date">'+esc(today)+'</span></div>';
+   if(d)mr1+='<div class="mc-desc">'+esc(d)+'</div>';
+   var ml='<div class="mc-grp"><div class="mc-gl">Loading change</div><div class="mc-grid">'+
+    mcKV('WGT kg',ccSigned(wv))+
+    mcKV('STA CG mm',fmt(staItem))+
+    mcKV('LONG MOMENT kg·mm',ccSigned(mv),'wide');
+   if(lv!==null)ml+=mcKV('BL CG mm',fmt(blItem))+mcKV('LATERAL MOMENT kg·mm',ccSigned(lv));
+   ml+='</div></div>';
+   var me='<div class="mc-grp"><div class="mc-gl">Empty weight, moment &amp; CG</div><div class="mc-grid">'+
+    mcKV('WGT kg',fmt(s.w))+
+    mcKV('STA CG mm',fmt(s.sta))+
+    mcKV('LONG MOMENT kg·mm',fmt(s.m),'wide');
+   if(s.l!==null)me+=mcKV('LATERAL MOMENT kg·mm',fmt(s.l))+mcKV('BL CG mm',fmt(s.bl));
+   me+='</div></div>';
+   mrows+='<div class="mc-row">'+mr1+ml+me+'</div>';
   }
   h+='<div class="sheetwrap"><div class="sheet">'+chartCSvg()+'<div class="cc-layer">'+items+'</div></div></div>';
+  mh+='<div class="mc-page"><div class="mc-top"><b>CHART C — EMPTY WEIGHT AND BALANCE RECORD</b><span>Pagina '+(p+1)+' di '+pages+'</span></div>'+mrows+'</div>';
  }
  var extra=pages>1?'<p class="note">La Chart C è divisa in '+pages+' pagine (23 righe per pagina).</p>':'';
- el.innerHTML=warn+h+extra+'<p class="note">Modulo Chart C ricostruito per il riepilogo: S/N, REGISTRATION MARKS e SIGNAT. restano da compilare a mano. Fanno fede i documenti ufficiali.</p>';
+ el.innerHTML=warn+'<div class="mc">'+mh+'</div>'+h+extra+'<p class="note">Modulo Chart C ricostruito per il riepilogo: S/N, REGISTRATION MARKS e SIGNAT. restano da compilare a mano. Fanno fede i documenti ufficiali.<span class="only-m"> Su telefono i campi sono disposti in schede, con le stesse voci del modulo.</span></p>';
 }
 function str(v){return String(v==null?'':v)}
 function stateObj(){return{base:base,rows:rows}}
@@ -451,6 +506,169 @@ function buildPrintSheet(){
  }
  h+='<div class="disc">Strumento di supporto: fanno fede i documenti ufficiali (Chart C, Form A, RFM). Documento generato localmente dal dispositivo; verifica i dati prima dell\'uso operativo.</div>';
  $('printSheet').innerHTML=h}
+var PDF_W=842,PDF_H=595,PDF_M=30,PDF_BOT=50;
+var PDF_HELV=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+var PDF_HELVB=[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584];
+function pdfCode(ch){
+ var c=ch.charCodeAt(0);
+ if(c>=32&&c<=126)return c;
+ if(c>=160&&c<=255)return c;
+ if(c===0x20AC)return 0x80;if(c===0x201A)return 0x82;if(c===0x0192)return 0x83;if(c===0x201E)return 0x84;if(c===0x2026)return 0x85;if(c===0x2020)return 0x86;if(c===0x2021)return 0x87;if(c===0x02C6)return 0x88;if(c===0x2030)return 0x89;if(c===0x0160)return 0x8A;if(c===0x2039)return 0x8B;if(c===0x0152)return 0x8C;if(c===0x017D)return 0x8E;
+ if(c===0x2018)return 0x91;if(c===0x2019)return 0x92;if(c===0x201C)return 0x93;if(c===0x201D)return 0x94;if(c===0x2022)return 0x95;if(c===0x2013)return 0x96;if(c===0x2014)return 0x97;if(c===0x02DC)return 0x98;if(c===0x2122)return 0x99;if(c===0x0161)return 0x9A;if(c===0x203A)return 0x9B;if(c===0x0153)return 0x9C;if(c===0x017E)return 0x9E;if(c===0x0178)return 0x9F;
+ return 63}
+function pdfEsc(str){
+ var out='';str=String(str==null?'':str);
+ for(var i=0;i<str.length;i++){var ch=String.fromCharCode(pdfCode(str.charAt(i)));out+=(ch==='\\'||ch==='('||ch===')')?'\\'+ch:ch}
+ return out}
+function pdfWidthCode(code,bold){
+ var t=bold?PDF_HELVB:PDF_HELV;
+ if(code>=32&&code<=126)return t[code-32];
+ if(code===0xB7)return 278;if(code===0xB0)return 400;if(code===0xB1)return 584;if(code===0xAB||code===0xBB)return bold?611:556;if(code===0x97)return 1000;if(code===0x96)return bold?611:556;if(code===0x85)return 1000;if(code===0x93||code===0x94)return bold?500:333;if(code===0x92||code===0x91)return bold?278:222;if(code===0x95)return 350;
+ var map={224:'a',225:'a',226:'a',227:'a',228:'a',229:'a',230:'a',231:'c',232:'e',233:'e',234:'e',235:'e',236:'i',237:'i',238:'i',239:'i',241:'n',242:'o',243:'o',244:'o',245:'o',246:'o',248:'o',249:'u',250:'u',251:'u',252:'u',253:'y',255:'y',223:'s',192:'A',193:'A',194:'A',195:'A',196:'A',197:'A',198:'A',199:'C',200:'E',201:'E',202:'E',203:'E',204:'I',205:'I',206:'I',207:'I',209:'N',210:'O',211:'O',212:'O',213:'O',214:'O',216:'O',217:'U',218:'U',219:'U',220:'U',221:'Y',376:'Y',140:'O',156:'o',138:'S',154:'s',142:'Z',158:'z',159:'Y'};
+ var b=map[code];if(b)return t[b.charCodeAt(0)-32];
+ return 556}
+function pdfMeasure(str,bold,size){var w=0;str=String(str==null?'':str);for(var i=0;i<str.length;i++)w+=pdfWidthCode(pdfCode(str.charAt(i)),bold);return w*size/1000}
+function pdfFit(str,bold,size,maxW){
+ str=String(str==null?'':str);
+ if(pdfMeasure(str,bold,size)<=maxW+0.01)return str;
+ var ew=pdfMeasure('…',bold,size),s=str;
+ while(s.length>1&&pdfMeasure(s,bold,size)+ew>maxW+0.01)s=s.slice(0,-1);
+ return s.replace(/\s+$/,'')+'…'}
+function pdfWrap(str,bold,size,maxW,maxLines){
+ var words=String(str==null?'':str).split(/\s+/).filter(function(w){return w}),lines=[],line='';
+ for(var i=0;i<words.length;i++){var wd=words[i];
+  while(pdfMeasure(wd,bold,size)>maxW+0.01&&wd.length>1){var k=wd.length;while(k>1&&pdfMeasure(wd.slice(0,k),bold,size)>maxW+0.01)k--;if(line){lines.push(line);line=''}lines.push(wd.slice(0,k));wd=wd.slice(k)}
+  var test=line?line+' '+wd:wd;
+  if(!line||pdfMeasure(test,bold,size)<=maxW+0.01)line=test;else{lines.push(line);line=wd}}
+ if(line)lines.push(line);if(!lines.length)lines.push('');
+ if(maxLines&&lines.length>maxLines){var tail=lines.slice(maxLines-1).join(' ');lines=lines.slice(0,maxLines-1);lines.push(pdfFit(tail,bold,size,maxW))}
+ return lines}
+function pdfAssemble(pages){
+ var objs=[],n=pages.length,i;objs[1]='<< /Type /Catalog /Pages 2 0 R >>';
+ var kids=[];for(i=0;i<n;i++)kids.push((5+i*2)+' 0 R');
+ objs[2]='<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+n+' >>';
+ objs[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+ objs[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+ for(i=0;i<n;i++){var pn=5+i*2,cn=pn+1;
+  objs[pn]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PDF_W+' '+PDF_H+'] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+cn+' 0 R >>';
+  var stream=pages[i].ops.join('\n');
+  objs[cn]='<< /Length '+stream.length+' >>\nstream\n'+stream+'\nendstream'}
+ var out='%PDF-1.4\n%\u00E2\u00E3\u00CF\u00D3\n',offs=[];
+ for(i=1;i<objs.length;i++){offs[i]=out.length;out+=i+' 0 obj\n'+objs[i]+'\nendobj\n'}
+ var xref=out.length;
+ out+='xref\n0 '+objs.length+'\n0000000000 65535 f \n';
+ for(i=1;i<objs.length;i++)out+=('0000000000'+offs[i]).slice(-10)+' 00000 n \n';
+ out+='trailer\n<< /Size '+objs.length+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF';
+ var bytes=new Uint8Array(out.length);
+ for(i=0;i<out.length;i++)bytes[i]=out.charCodeAt(i)&0xFF;
+ return new Blob([bytes],{type:'application/pdf'})}
+function buildSummaryPdf(){
+ var R=calc(base,rows),now=new Date().toLocaleString('it-IT');
+ var pages=[],cur=null,y=0;
+ function page(){cur={ops:[]};pages.push(cur);return cur}
+ function op(s){cur.ops.push(s)}
+ function line(x1,y1,x2,y2,g,lw){op((g===undefined?0.4:g).toFixed(2)+' G '+(lw||0.5).toFixed(2)+' w '+x1.toFixed(2)+' '+y1.toFixed(2)+' m '+x2.toFixed(2)+' '+y2.toFixed(2)+' l S')}
+ function fillRect(x,topY,w,h,g){op((g===undefined?0.93:g).toFixed(2)+' g '+x.toFixed(2)+' '+(topY-h).toFixed(2)+' '+w.toFixed(2)+' '+h.toFixed(2)+' re f')}
+ function prep(str,bold,size,maxW,shrink){
+  str=String(str==null?'':str);var w=pdfMeasure(str,bold,size);
+  if(!maxW||w<=maxW+0.01)return{s:str,size:size};
+  if(shrink){var ns=Math.max(5.2,size*maxW/w);if(ns<size&&pdfMeasure(str,bold,ns)<=maxW+0.01)return{s:str,size:ns}}
+  return{s:pdfFit(str,bold,size,maxW),size:size}}
+ function txtC(x,baseline,str,size,bold,colOp,align,maxW,shrink){
+  var p=prep(str,bold,size,maxW,shrink),tx=x;
+  if(align==='right')tx=x-pdfMeasure(p.s,bold,p.size);else if(align==='center')tx=x-pdfMeasure(p.s,bold,p.size)/2;
+  op(colOp+' BT /'+(bold?'F2':'F1')+' '+p.size.toFixed(2)+' Tf '+tx.toFixed(2)+' '+baseline.toFixed(2)+' Td ('+pdfEsc(p.s)+') Tj ET')}
+ function txt(x,baseline,str,size,bold,gray,align,maxW,shrink){txtC(x,baseline,str,size,bold,(gray===undefined?0.1:gray).toFixed(2)+' g',align,maxW,shrink)}
+ function txtRgb(x,baseline,str,size,bold,r,g,b,align,maxW,shrink){txtC(x,baseline,str,size,bold,r+' '+g+' '+b+' rg',align,maxW,shrink)}
+ var COLS={W:782};COLS.def=[{k:'#',w:22,align:'left'},{k:'Tipo',w:36,align:'left'},{k:'N. item',w:46,align:'left'},{k:'Descrizione',w:168,align:'left'},{k:'WGT kg',w:62,align:'right'},{k:'Mom. long.',w:72,align:'right'},{k:'Mom. lat.',w:62,align:'right'},{k:'Peso cum.',w:62,align:'right'},{k:'Mom. long. cum.',w:80,align:'right'},{k:'STA CG cum.',w:58,align:'right'},{k:'Mom. lat. cum.',w:58,align:'right'},{k:'BL CG cum.',w:56,align:'right'}];
+ var BASE_LABS=['BASIC WEIGHT kg','BASIC LONG MOMENT kg·mm','BASIC STA CG mm','BASIC LATERAL MOMENT kg·mm','BASIC BL CG mm'];
+ var FIN_LABS=['Peso (WGT) kg','Momento long. kg·mm','STA CG mm','Momento lat. kg·mm','BL CG mm'];
+ function drawBoxes(topY,labels,values){
+  var cw=COLS.W/5,lh=14,vh=20;
+  fillRect(PDF_M,topY,COLS.W,lh,0.93);
+  for(var i=0;i<5;i++){var x=PDF_M+i*cw;
+   txt(x+4,topY-9.4,labels[i],7,true,0.15,'left',cw-8,true);
+   txt(x+cw-4,topY-lh-13.6,values[i],10.5,false,0.08,'right',cw-8,true);
+   if(i>0)line(x,topY,x,topY-lh-vh,0.55,0.5)}
+  line(PDF_M,topY-lh,PDF_M+COLS.W,topY-lh,0.55,0.5);
+  op('0.5 G 0.7 w '+PDF_M.toFixed(2)+' '+(topY-lh-vh).toFixed(2)+' '+COLS.W.toFixed(2)+' '+(lh+vh).toFixed(2)+' re S')}
+ function drawTableHead(topY){
+  var hh=20;fillRect(PDF_M,topY,COLS.W,hh,0.92);var x=PDF_M;
+  for(var i=0;i<COLS.def.length;i++){var c=COLS.def[i];
+   txt(c.align==='right'?x+c.w-3:x+3,topY-13.3,c.k,6.6,true,0.15,c.align==='right'?'right':'left',c.w-6,true);
+   x+=c.w;if(i<COLS.def.length-1)line(x,topY,x,topY-hh,0.55,0.4)}
+  op('0.5 G 0.6 w '+PDF_M.toFixed(2)+' '+(topY-hh).toFixed(2)+' '+COLS.W.toFixed(2)+' '+hh.toFixed(2)+' re S');
+  return topY-hh}
+ function drawVarRow(topY,cells){
+  var dlines=pdfWrap(cells[3],false,7.2,COLS.def[3].w-6,2),n=Math.max(1,dlines.length),rh=n>1?25:18;
+  var baseY=topY-(rh-((n-1)*8.3+5.4))/2-5.4,x=PDF_M;
+  for(var i=0;i<COLS.def.length;i++){var c=COLS.def[i];
+   if(i===3){for(var l=0;l<n;l++)txt(x+3,baseY+l*8.3,dlines[l],7.2,false,0.12,'left')}
+   else{var isNum=i>=4;txt(c.align==='right'?x+c.w-3:x+3,baseY,cells[i],isNum?7.3:7.2,false,0.12,c.align==='right'?'right':'left',c.w-6,isNum)}
+   x+=c.w;if(i<COLS.def.length-1)line(x,topY,x,topY-rh,0.55,0.35)}
+  line(PDF_M,topY-rh,PDF_M+COLS.W,topY-rh,0.55,0.45);
+  line(PDF_M,topY,PDF_M,topY-rh,0.55,0.55);line(PDF_M+COLS.W,topY,PDF_M+COLS.W,topY-rh,0.55,0.55);
+  return topY-rh}
+ function fresh(cont){
+  page();y=PDF_H-PDF_M;
+  if(cont){txt(PDF_M,y,'Calcolatore Chart C — riepilogo calcolo (segue)',9.5,true,0.25);y-=10;line(PDF_M,y,PDF_M+COLS.W,y,0.65,0.6);y-=14}}
+ fresh(false);
+ txt(PDF_M,y,'Calcolatore Chart C — riepilogo calcolo',15,true,0.08);
+ y-=11.5;txt(PDF_M,y,'Generato il '+now+' · '+APP_VERSION,8,false,0.42);
+ y-=7;line(PDF_M,y,PDF_M+COLS.W,y,0.65,0.6);y-=14;
+ txt(PDF_M,y,'Base iniziale',10.5,true,0.08);y-=5;
+ drawBoxes(y,BASE_LABS,[fmt(num(base.w)),fmt(num(base.m)),fmt(num(base.sta)),fmt(num(base.l)),fmt(num(base.bl))]);
+ y-=34;y-=14;
+ txt(PDF_M,y,'Variazioni',10.5,true,0.08);y-=6;
+ y=drawTableHead(y);
+ var varRows=[];
+ if(!R.err){rows.forEach(function(r,i){var s=R.steps[i];if(!s||s.skip||s.err||!s.w)return;varRows.push([String(i+1),r.mode,str(r.itemNo).trim(),r.desc||'',fmt(num(r.w)),fmt(num(r.m)),fmt(num(r.l)),fmt(s.w),fmt(s.m),fmt(s.sta),fmt(s.l),fmt(s.bl)])})}
+ function contTable(){fresh(true);txt(PDF_M,y,'Variazioni (segue)',10.5,true,0.08);y-=6;y=drawTableHead(y)}
+ if(R.err){
+  var errh=22;
+  line(PDF_M,y,PDF_M+COLS.W,y,0.55,0.45);line(PDF_M,y,PDF_M,y-errh,0.55,0.55);line(PDF_M+COLS.W,y,PDF_M+COLS.W,y-errh,0.55,0.55);line(PDF_M,y-errh,PDF_M+COLS.W,y-errh,0.55,0.45);
+  txtRgb(PDF_M+4,y-14,'Errore: '+R.err,8,true,'0.65','0.05','0.10','left',COLS.W-8,true);
+  y-=errh;
+ }else if(!varRows.length){
+  var mh=18;
+  line(PDF_M,y,PDF_M+COLS.W,y,0.55,0.45);line(PDF_M,y,PDF_M,y-mh,0.55,0.55);line(PDF_M+COLS.W,y,PDF_M+COLS.W,y-mh,0.55,0.55);line(PDF_M,y-mh,PDF_M+COLS.W,y-mh,0.55,0.45);
+  txt(PDF_M+4,y-11.7,'Nessuna variazione valida: vale solo la base.',7.6,false,0.12);
+  y-=mh;
+ }else{
+  for(var ri=0;ri<varRows.length;ri++){var cells=varRows[ri],rh=pdfWrap(cells[3],false,7.2,COLS.def[3].w-6,2).length>1?25:18;
+   if(y-rh<PDF_BOT+8)contTable();
+   y=drawVarRow(y,cells)}
+ }
+ y-=16;
+ if(!R.err&&R.stopAt>=0){
+  if(y-12<PDF_BOT+8)fresh(true);
+  txtRgb(PDF_M,y,'Calcolo incompleto: la variazione '+(R.stopAt+1)+' è incompleta o non valida.',8,true,'0.63','0.36','0.00');
+  y-=15}
+ if(y-62<PDF_BOT+8)fresh(true);
+ txt(PDF_M,y,'Risultato finale',10.5,true,0.08);y-=5;
+ var F=R.final||{};
+ drawBoxes(y,FIN_LABS,[fmt(F.w),fmt(F.m),fmt(F.sta),fmt(F.l),fmt(F.bl)]);
+ var np=pages.length;
+ for(var pi=0;pi<np;pi++){cur=pages[pi];
+  line(PDF_M,38,PDF_M+COLS.W,38,0.7,0.5);
+  txt(PDF_M,29.5,'Strumento di supporto: fanno fede i documenti ufficiali (Chart C, Form A, RFM). Verifica i dati prima dell\'uso operativo.',6.8,false,0.45,'left',COLS.W-90);
+  txt(PDF_M+COLS.W,29.5,'Pag. '+(pi+1)+' di '+np,7,false,0.45,'right')}
+ return pdfAssemble(pages)}
+function isMobileDevice(){return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
+function pdfSaveFallback(blob,name){
+ try{var url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();
+  setTimeout(function(){try{document.body.removeChild(a)}catch(e){}try{URL.revokeObjectURL(url)}catch(e){}},5000);
+  toast('PDF generato: '+name)}catch(e){toast('Creazione PDF non riuscita')}}
+function sharePdf(blob,name){
+ var f=null;try{f=new File([blob],name,{type:'application/pdf'})}catch(e){}
+ if(f&&navigator.share&&navigator.canShare){
+  var can=false;try{can=navigator.canShare({files:[f]})}catch(e){}
+  if(can){try{navigator.share({files:[f],title:'Calcolatore Chart C — riepilogo'}).then(function(){},function(err){if(!err||err.name!=='AbortError')pdfSaveFallback(blob,name)});return}catch(e){}}}
+ pdfSaveFallback(blob,name)}
+function printSummary(){
+ if(isMobileDevice()){
+  try{sharePdf(buildSummaryPdf(),'chartC-riepilogo.pdf');return}catch(e){}}
+ buildPrintSheet();window.print()}
 function drawGuide(){
  var gb={w:'2500',m:'11000000',sta:'4400',l:'0',bl:'0'};
  var gr=[{mode:'IN',w:'50',m:'230000',l:'',desc:''},{mode:'OUT',w:'20',m:'80000',l:'',desc:''}];
@@ -501,7 +719,7 @@ document.addEventListener('click',function(ev){
  if(t.id==='expDraft'){exportState('chartC-bozza');return}
  if(t.id==='impBtn'){$('impFile').click();return}
  if(t.id==='copySum'){copyText(summaryText());return}
- if(t.id==='print'){buildPrintSheet();window.print();return}
+ if(t.id==='print'){printSummary();return}
  if(t.id==='saveSheet'){saveCurrentSheet();return}
  if(t.classList.contains('openSheet')){var a=getSheets(),s=a[+t.getAttribute('data-i')];if(!s)return;var st=normState(s);if(!st)return;applyState(st);save();toast('Scheda «'+s.name+'» aperta');window.scrollTo(0,0);return}
  if(t.classList.contains('expSheet')){var a=getSheets(),s=a[+t.getAttribute('data-i')];if(s)exportState(s.name);return}
