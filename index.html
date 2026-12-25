@@ -9,17 +9,18 @@
 <style>
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation;-webkit-tap-highlight-color:transparent;background:var(--bg)}
-:root{color-scheme:light dark;--bg:#f4f5f7;--text:#1a1a1a;--card:#fff;--border:#d5d8de;--muted:#555;--label:#444;--input-border:#8a90a0;--input-bg:#fff;--input-text:#1a1a1a;--pm-bg:#eef1f7;--pm-text:#1a1a1a;--primary:#1b7f4b;--danger:#c0392b;--tile:#f1f6f3;--tile-strong:#dff1e7;--tile-text:#111;--err:#b00020;--warn:#a15c00;--note:#555;--focus:#1b7f4b;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
-@media (prefers-color-scheme:dark){:root{--bg:#111418;--text:#e9edf2;--card:#1a1f26;--border:#303845;--muted:#aab3c0;--label:#c5ccd8;--input-border:#5b6577;--input-bg:#12171d;--input-text:#f2f5f9;--pm-bg:#263040;--pm-text:#f2f5f9;--primary:#1b7f4b;--danger:#c0392b;--tile:#1f2a25;--tile-strong:#1d3a2c;--tile-text:#f2f5f9;--err:#ff8a8a;--warn:#f0b45a;--note:#aab3c0;--focus:#6fd99e}}
-body{margin:0 auto;padding:14px;max-width:720px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
-h1{font-size:20px;margin:0 0 4px}h2{font-size:16px;margin:0 0 6px}h3{font-size:15px;margin:0}
+:root{color-scheme:light dark;--bg:#f4f5f7;--text:#1a1a1a;--card:#fff;--border:#d5d8de;--muted:#555;--label:#444;--input-border:#8a90a0;--input-bg:#fff;--input-text:#1a1a1a;--pm-bg:#eef1f7;--pm-text:#1a1a1a;--primary:#1b7f4b;--danger:#c0392b;--tile:#f1f6f3;--tile-strong:#dff1e7;--tile-text:#111;--err:#b00020;--warn:#a15c00;--note:#555;--focus:#1b7f4b;--inbg:#dcfce7;--intext:#166534;--outbg:#fee2e2;--outtext:#991b1b;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#111418;--text:#e9edf2;--card:#1a1f26;--border:#303845;--muted:#aab3c0;--label:#c5ccd8;--input-border:#5b6577;--input-bg:#12171d;--input-text:#f2f5f9;--pm-bg:#263040;--pm-text:#f2f5f9;--primary:#1b7f4b;--danger:#c0392b;--tile:#1f2a25;--tile-strong:#1d3a2c;--tile-text:#f2f5f9;--err:#ff8a8a;--warn:#f0b45a;--note:#aab3c0;--focus:#6fd99e;--inbg:#173a26;--intext:#8ee6b0;--outbg:#421c1c;--outtext:#ffabab}}
+body{margin:0 auto;padding:14px;max-width:900px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+h1{font-size:20px;margin:4px 0 4px}h2{font-size:16px;margin:0 0 6px}h3{font-size:15px;margin:0}
 .card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px;margin:12px 0}
 .help,.sub{font-size:13px;color:var(--muted);margin:0 0 10px;line-height:1.4}.sub{margin:10px 0 0}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.full{grid-column:1/-1}
 .f{min-width:0}.f label{display:block;font-size:12px;color:var(--label);margin-bottom:3px}
+.f>input{width:100%;min-height:44px;font-size:16px;padding:10px;border:1px solid var(--input-border);border-radius:6px;background:var(--input-bg);color:var(--input-text)}
 .iw{display:flex;gap:4px;min-width:0}.iw input{flex:1;min-width:0;width:0;min-height:44px;font-size:16px;padding:10px;border:1px solid var(--input-border);border-radius:6px;background:var(--input-bg);color:var(--input-text)}
 .pm{width:44px;min-width:44px;min-height:44px;font-size:18px;border:1px solid var(--input-border);border-radius:6px;background:var(--pm-bg);color:var(--pm-text)}
-.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap}
 .seg{display:flex;gap:8px;margin-bottom:10px}.seg button{flex:1;min-height:48px;padding:13px;font-size:18px;font-weight:700;border:2px solid var(--input-border);border-radius:8px;background:var(--card);color:var(--text)}
 .seg .on.in{background:var(--primary);color:#fff;border-color:var(--primary)}.seg .on.out{background:var(--danger);color:#fff;border-color:var(--danger)}
 .res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
@@ -31,20 +32,168 @@ button:active,.seg button:active,.pm:active{filter:brightness(.92)}
 button:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 button.main{width:100%;min-height:48px;padding:15px;font-size:17px;font-weight:700;background:var(--primary);color:#fff;border:0;border-radius:8px}
 button.sec{min-height:44px;min-width:44px;padding:9px 14px;font-size:14px;border:1px solid var(--input-border);border-radius:8px;background:var(--card);color:var(--text)}
+button:disabled{opacity:.4}
 #reset{width:100%;margin:6px 0 24px;padding:12px;font-size:15px}
+.topbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;background:var(--tile);color:var(--text);border:1px solid var(--border)}
+.pill.online{background:var(--inbg);color:var(--intext);border-color:transparent}
+.pill.offline{background:var(--outbg);color:var(--outtext);border-color:transparent}
+.tabs{display:flex;gap:8px;margin:10px 0 4px}
+.tabs button{flex:1;min-height:46px;border:2px solid var(--input-border);border-radius:8px;background:var(--card);color:var(--text);font-size:15px;font-weight:700}
+.tabs button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.row-in{border-left:5px solid var(--primary)}.row-out{border-left:5px solid var(--danger)}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+.tools button{padding:7px 10px;font-size:13px;min-height:40px}
+.sec.armed{background:var(--outbg);border-color:var(--danger);color:var(--outtext)}
+.tblwrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px;margin-top:8px}
+.tbl{border-collapse:collapse;width:100%;font-size:13px}
+.tbl th,.tbl td{padding:6px 8px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap}
+.tbl th{background:var(--tile);font-size:11px;text-transform:uppercase;letter-spacing:.02em;color:var(--label)}
+.tbl td:first-child,.tbl th:first-child{text-align:left}
+.tbl td.desc,.tbl th.desc{text-align:left;white-space:normal;min-width:130px}
+.tbl tr:last-child td{border-bottom:0}
+.listitem{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 0;border-top:1px solid var(--border)}
+.listitem:first-child{border-top:0}
+.sheetwrap{overflow-x:auto;margin-top:8px;border:1px solid var(--border);border-radius:8px;background:#fff}
+.sheet{position:relative;min-width:720px;container-type:inline-size;background:#fff;line-height:1}
+.sheet svg{display:block;width:100%;height:auto;user-select:none}
+.cc-layer{position:absolute;inset:0}
+.cc{position:absolute;display:flex;align-items:center;overflow:hidden;white-space:nowrap;color:#0b3d91;font-family:"Segoe UI",Arial,Helvetica,sans-serif;font-weight:600;font-size:9px;font-size:0.95cqw;line-height:1;box-sizing:border-box}
+.cc-r{justify-content:flex-end;padding-right:0.5cqw}
+.cc-x{justify-content:center;font-weight:800;font-size:1.05cqw}
+.cc-date{justify-content:center;font-size:0.78cqw;color:#123c7a}
+.cc-den{justify-content:flex-start;padding-left:0.6cqw;font-weight:600}
+.cc-base{font-style:italic;color:#4a5a7a;font-size:0.88cqw}
+.cc-tiny{font-size:0.7cqw}
+.cc-small{font-size:0.76cqw}
+.cc-noitem{font-size:0.64cqw;font-weight:700;color:#5a6b8c}
+.cc-page{justify-content:flex-start;padding-left:0.5cqw;font-size:0.95cqw}
+.example{background:var(--tile);border-radius:8px;padding:10px 12px;margin:8px 0;font-size:14px}
+.bullets{font-size:14px;line-height:1.5;margin:6px 0 10px;padding-left:20px}
+ul.bullets li{margin:3px 0}
+#viewGuida p{font-size:14px;line-height:1.5}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1f2937;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+#printSheet{display:none}
 @media (max-width:359px){.grid{grid-template-columns:1fr}.res{grid-template-columns:1fr}}
+@media print{
+ #appui,#toast{display:none!important}
+ #printSheet{display:block!important}
+ body{max-width:none;margin:0;padding:0;background:#fff;color:#000;font-size:11px}
+ #printSheet h1{font-size:17px;margin:0 0 2px}
+ #printSheet .ph{margin-bottom:8px}
+ #printSheet .ph .meta{font-size:10px;color:#333}
+ #printSheet h2{font-size:12px;margin:10px 0 3px}
+ #printSheet table{width:100%;border-collapse:collapse;font-size:10px;margin:4px 0}
+ #printSheet th,#printSheet td{border:1px solid #999;padding:3px 4px;text-align:right}
+ #printSheet th{background:#eee}
+ #printSheet td:first-child,#printSheet th:first-child,#printSheet td.desc{text-align:left}
+ #printSheet .disc{margin-top:10px;font-size:9px;color:#333;border-top:1px solid #999;padding-top:4px}
+}
 </style></head><body>
+<div id="appui">
+<div class="topbar"><span class="pill" id="verPill" title="Versione dell'app">v2.0</span><span class="pill" id="netState" aria-live="polite">● Online</span></div>
 <h1>Calcolatore Chart C</h1>
 <p class="help">Pesi, momenti e baricentri con variazioni IN/OUT. Strumento di supporto: fanno fede i documenti ufficiali.</p>
+<div class="tabs" role="tablist"><button type="button" class="tab on" data-tab="calc" role="tab" aria-selected="true">Calcolatore</button><button type="button" class="tab" data-tab="guida" role="tab" aria-selected="false">Guida Chart C</button></div>
+
+<div id="viewCalc">
 <div class="card"><h2>1 · Base iniziale</h2><p class="help">Inserisci i cinque valori noti: Basic Weight, Basic Long Moment, Basic STA CG, Basic Lateral Moment e Basic BL CG.</p><div id="base"></div></div>
+
 <h2 style="margin-top:18px">2 · Variazioni</h2>
-<p class="help">Per ogni variazione scegli IN (aggiunge) oppure OUT (rimuove) e inserisci WGT, LONG MOMENT e, se disponibile, LATERAL MOMENT presenti nel Form A.<br><b>Attenzione:</b> riporta fedelmente i valori positivi o negativi (+/−) così come sono sul Form A. Il tasto ± cambia il segno.</p>
+<p class="help">Per ogni variazione scegli IN (aggiunge) oppure OUT (rimuove) e inserisci WGT, LONG MOMENT e, se disponibile, LATERAL MOMENT presenti nel Form A. Puoi aggiungere una descrizione per ritrovare la riga. <b>Attenzione:</b> riporta fedelmente i segni (+/−) del Form A; il tasto ± cambia il segno.</p>
 <div id="rows"></div>
 <button type="button" class="main" id="add">+ Aggiungi variazione</button>
+
 <div class="card" style="margin-top:18px"><h2>3 · Risultati</h2><p class="help">Trascrivi questi valori nella stessa riga della Chart C ufficiale, sezione BASIC WEIGHT, MOMENT &amp; COG.</p><div id="fin" aria-live="polite"></div></div>
+
+<div class="card"><h2>4 · Riepilogo — Chart C compilata</h2><p class="help">Modulo Chart C ricostruito con i campi inseriti: prima riga = base iniziale, poi una riga per ogni variazione valida (IN/OUT, descrizione, carico, pesi/momenti/CG cumulativi). Se le righe non entrano in una pagina, la Chart C continua nella pagina successiva.</p><div id="chartC"></div></div>
+
+<div class="card"><h2>5 · Salva, esporta, stampa</h2>
+<div class="grid">
+<button type="button" class="sec" id="expDraft">Esporta bozza (.json)</button>
+<button type="button" class="sec" id="impBtn">Importa bozza (.json)</button>
+<button type="button" class="sec" id="copySum">Copia riepilogo</button>
+<button type="button" class="sec" id="print">Stampa / PDF</button>
+</div>
+<input type="file" id="impFile" accept="application/json,.json" hidden>
+<p class="note">Tutto avviene sul dispositivo; i file li gestisci tu.</p></div>
+
+<div class="card"><h2>6 · Le mie schede (salvate in locale)</h2>
+<p class="help">Salva più configurazioni con un nome (es. “Trasferimento truppe”, “SAR”) e riaprili quando vuoi. Restano solo in questo browser.</p>
+<div class="f full"><label for="sheetName">Nome scheda</label><input id="sheetName" type="text" maxlength="60" placeholder="es. Trasferimento truppe" autocomplete="off"></div>
+<button type="button" class="sec" id="saveSheet" style="margin-top:8px;width:100%">Salva scheda attuale</button>
+<div id="sheetsList" style="margin-top:10px"></div></div>
+
+<div class="card"><h2>7 · I miei item (libreria locale, facoltativa)</h2>
+<p class="help">Salva gli item che usi spesso (etichetta + WGT + momenti). Restano solo in questo browser, non nel codice, e li richiami con «+ IN» / «+ OUT».</p>
+<div class="grid">
+<div class="f full"><label for="itLabel">Etichetta</label><input id="itLabel" type="text" maxlength="60" placeholder="es. Sedile A1" autocomplete="off"></div>
+<div class="f"><label for="itW">WGT kg</label><input id="itW" inputmode="decimal" autocomplete="off" maxlength="16"></div>
+<div class="f"><label for="itM">LONG MOMENT kg·mm</label><input id="itM" inputmode="decimal" autocomplete="off" maxlength="16"></div>
+<div class="f full"><label for="itL">LATERAL MOMENT kg·mm (facoltativo)</label><input id="itL" inputmode="decimal" autocomplete="off" maxlength="16"></div>
+</div>
+<button type="button" class="sec" id="saveItem" style="margin-top:8px">Salva item</button>
+<div id="itemsList" style="margin-top:10px"></div></div>
+
 <button type="button" class="sec" id="reset">Azzera tutto</button>
+</div>
+
+<div id="viewGuida" style="display:none">
+<div class="card">
+<span class="pill">Guida rapida</span>
+<h1 style="margin-top:8px">Come si compila la Chart C</h1>
+<p class="help">Guida in tre passi. <b>Numeri fittizi</b>: servono solo a mostrare il funzionamento, non sono valori di alcun aeromobile.</p>
+<h2>1 · Base iniziale</h2>
+<p>Dalla Chart C ufficiale (sezione BASIC WEIGHT, MOMENT &amp; COG) trascrivi i cinque valori di partenza: <b>Basic Weight</b>, <b>Basic Long Moment</b>, <b>Basic STA CG</b>, <b>Basic Lateral Moment</b>, <b>Basic BL CG</b>. Il calcolatore verifica che STA CG e BL CG corrispondano a momento ÷ peso.</p>
+<h2>2 · Variazioni IN / OUT</h2>
+<p>Per ogni riga del Form A scegli il tipo e riporta peso e momenti con il loro segno:</p>
+<ul class="bullets">
+<li><b>IN</b>: l'item viene <b>aggiunto</b> alla configurazione (peso e momenti si sommano).</li>
+<li><b>OUT</b>: l'item viene <b>rimosso</b> (peso e momenti si sottraggono).</li>
+<li>Il momento laterale è facoltativo: se assente, il BL CG resta quello precedente.</li>
+<li>La <b>descrizione</b> (facoltativa) serve a ritrovare la riga nel Form A / Chart C.</li>
+<li>Il <b>N. item</b> (facoltativo) è il riferimento della riga sulla Chart A e compare nel riepilogo, nella colonna IN o OUT; se non inserito, nella cella compare «N° ITEM».</li>
+</ul>
+<h2>3 · Risultati e riepilogo</h2>
+<p>Dopo ogni variazione il calcolatore mostra i totali cumulativi; nella sezione <b>4 · Riepilogo</b> vedi il modulo Chart C compilato con gli stessi dati, pronto per la trascrizione sul documento ufficiale.</p>
+</div>
+
+<div class="card">
+<h2>Esempio guidato (numeri fittizi)</h2>
+<p>Base: Basic Weight <b>2.500,000 kg</b>, Basic Long Moment <b>11.000.000,000 kg·mm</b> → STA CG 4.400,000 mm; momento laterale 0 → BL CG 0,000 mm.</p>
+<div class="example"><b>Passo 1 — IN item A</b> (es. 50 kg @ 4.600 mm → momento long. 230.000 kg·mm)
+<div id="gS1"></div>
+<p class="note">Il CG si sposta verso la nuova massa: 4.400,000 → 4.403,922 mm.</p>
+</div>
+<div class="example"><b>Passo 2 — OUT item B</b> (20 kg @ 4.000 mm → momento long. 80.000 kg·mm)
+<div id="gS2"></div>
+<p class="note">Rimuovere una massa a STA 4.000 (davanti al CG attuale 4.403,9) fa spostare il CG indietro: 4.403,922 → 4.407,115 mm.</p>
+</div>
+<div class="example"><b>Risultato finale dell'esempio</b><div id="gF"></div></div>
+<button type="button" class="main" id="tryExample">Prova questo esempio nel calcolatore</button>
+<p class="note" style="margin-top:8px">Sostituisce i valori della bozza corrente; le schede salvate non vengono toccate.</p>
+</div>
+
+<div class="card">
+<h2>Glossario</h2>
+<div class="tblwrap"><table class="tbl"><thead><tr><th>Voce</th><th class="desc">Significato</th></tr></thead><tbody>
+<tr><td>WGT</td><td class="desc">Peso dell'item o della variazione, in kg.</td></tr>
+<tr><td>LONG MOMENT</td><td class="desc">Momento longitudinale: peso × distanza (STA), in kg·mm.</td></tr>
+<tr><td>LATERAL MOMENT</td><td class="desc">Momento laterale: peso × distanza dalla linea centrale (BL), in kg·mm.</td></tr>
+<tr><td>STA CG</td><td class="desc">Baricentro longitudinale: momento longitudinale ÷ peso, in mm.</td></tr>
+<tr><td>BL CG</td><td class="desc">Baricentro laterale: momento laterale ÷ peso, in mm.</td></tr>
+<tr><td>IN / OUT</td><td class="desc">Item aggiunto / rimosso rispetto alla configurazione di base.</td></tr>
+</tbody></table></div>
+</div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+</div>
+<div id="printSheet"></div>
 <script>
-var LIMIT=1e9,STORAGE_KEY='chartC_bozza_v1';
+var LIMIT=1e9,APP_VERSION='v2.0';
+var K_DRAFT='chartC_bozza_v1',K_SHEETS='chartC_schede_v1',K_ITEMS='chartC_items_v1';
 function num(s){
  s=String(s==null?'':s).replace(/[\u00a0\u202f\u2009\u2007 ]/g,'').replace(/[\u2212\u2013]/g,'-').trim();
  if(s===''||s==='-')return null;
@@ -73,7 +222,7 @@ function calc(b,rows){
  var cur={w:W,m:M,l:ok(L)?L:null,bl:ok(B)?B:null,sta:M/W};
  var steps=[],last=-1,stop=false,stopAt=-1;
  for(var i=0;i<rows.length;i++){var r=rows[i];
-  var empty=!r.mode&&isMissing(r.w)&&isMissing(r.m)&&isMissing(r.l);
+  var empty=!r.mode&&isMissing(r.w)&&isMissing(r.m)&&isMissing(r.l)&&isMissing(r.desc)&&isMissing(r.itemNo);
   if(empty){steps.push(null);continue}
   if(stop){steps.push({skip:true});continue}
   var w=num(r.w),m=num(r.m),l=num(r.l),e=null;
@@ -93,37 +242,298 @@ function calc(b,rows){
   n.bl=(n.l!==null)?n.l/n.w:cur.bl;
   cur=n;steps.push(n);last=i}
  return{steps:steps,final:cur,last:last,stopAt:stopAt}}
-var base={w:'',m:'',sta:'',l:'',bl:''},rows=[mk(),mk(),mk()],armed=false;
-function mk(){return{mode:'',w:'',m:'',l:''}}
+function mk(){return{mode:'',w:'',m:'',l:'',desc:'',itemNo:''}}
+function mkFive(){return{w:'',m:'',sta:'',l:'',bl:''}}
+var base=mkFive(),rows=[mk()],armed=false,armedT=null;
 function $(i){return document.getElementById(i)}
 function fmt(v){return v===null||v===undefined||!Number.isFinite(v)?'—':v.toLocaleString('it-IT',{minimumFractionDigits:3,maximumFractionDigits:3})}
-function esc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function fld(lab,val,p,full){var id='f-'+p.replace(/\./g,'-');return '<div class="f'+(full?' full':'')+'"><label for="'+id+'">'+lab+'</label><div class="iw"><input id="'+id+'" inputmode="decimal" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" maxlength="16" data-p="'+p+'" value="'+esc(val)+'"><button type="button" class="pm" aria-label="Cambia segno">±</button></div></div>'}
+function fldText(lab,val,p,ph){var id='f-'+p.replace(/\./g,'-');return '<div class="f full"><label for="'+id+'">'+lab+'</label><input id="'+id+'" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" data-p="'+p+'" placeholder="'+esc(ph||'')+'" value="'+esc(val)+'"></div>'}
 function tiles(s){return '<div class="res"><div class="t">Peso (WGT) kg<b>'+fmt(s.w)+'</b></div><div class="t">Momento long. kg·mm<b>'+fmt(s.m)+'</b></div><div class="t">STA CG mm<b>'+(s.sta===null?'PESO ZERO':fmt(s.sta))+'</b></div><div class="t">Momento lat. kg·mm<b>'+fmt(s.l)+'</b></div><div class="t">BL CG mm<b>'+fmt(s.bl)+'</b></div></div>'}
 function drawBase(){$('base').innerHTML='<div class="grid">'+fld('BASIC WEIGHT kg',base.w,'b.w')+fld('BASIC LONG MOMENT kg·mm',base.m,'b.m')+fld('BASIC STA CG mm',base.sta,'b.sta')+fld('BASIC LATERAL MOMENT kg·mm',base.l,'b.l')+fld('BASIC BL CG mm',base.bl,'b.bl')+'</div><div id="bc" aria-live="polite"></div>'}
-function drawRows(){var h='';rows.forEach(function(r,i){h+='<div class="card"><div class="hd"><h3>Variazione '+(i+1)+'</h3><button type="button" class="sec del" data-i="'+i+'" aria-label="Elimina variazione '+(i+1)+'">Elimina</button></div><div class="seg" role="group" aria-label="Tipo variazione '+(i+1)+'"><button type="button" data-i="'+i+'" data-m="IN" class="in'+(r.mode==='IN'?' on':'')+'" aria-pressed="'+(r.mode==='IN')+'">IN</button><button type="button" data-i="'+i+'" data-m="OUT" class="out'+(r.mode==='OUT'?' on':'')+'" aria-pressed="'+(r.mode==='OUT')+'">OUT</button></div><div class="grid">'+fld('WGT kg',r.w,'r.'+i+'.w')+fld('LONG MOMENT kg·mm',r.m,'r.'+i+'.m')+fld('LATERAL MOMENT kg·mm (se disponibile)',r.l,'r.'+i+'.l',1)+'</div><div id="rr'+i+'"></div></div>'});$('rows').innerHTML=h;update()}
+function drawRows(){
+ var h='';
+ rows.forEach(function(r,i){
+  var cls=r.mode==='IN'?' row-in':r.mode==='OUT'?' row-out':'';
+  h+='<div class="card'+cls+'" data-row="'+i+'"><div class="hd"><h3>Variazione '+(i+1)+'</h3><div class="tools">'+
+   '<button type="button" class="sec mv" data-i="'+i+'" data-dir="up" aria-label="Sposta su"'+(i===0?' disabled':'')+'>↑</button>'+
+   '<button type="button" class="sec mv" data-i="'+i+'" data-dir="down" aria-label="Sposta giù"'+(i===rows.length-1?' disabled':'')+'>↓</button>'+
+   '<button type="button" class="sec dup" data-i="'+i+'">Duplica</button>'+
+   '<button type="button" class="sec del" data-i="'+i+'">Elimina</button></div></div>'+
+   '<div class="seg" role="group" aria-label="Tipo variazione '+(i+1)+'"><button type="button" data-i="'+i+'" data-m="IN" class="in'+(r.mode==='IN'?' on':'')+'" aria-pressed="'+(r.mode==='IN')+'">IN</button><button type="button" data-i="'+i+'" data-m="OUT" class="out'+(r.mode==='OUT'?' on':'')+'" aria-pressed="'+(r.mode==='OUT')+'">OUT</button></div>'+
+   '<div class="grid">'+fld('WGT kg',r.w,'r.'+i+'.w')+fld('LONG MOMENT kg·mm',r.m,'r.'+i+'.m')+fld('LATERAL MOMENT kg·mm (se disponibile)',r.l,'r.'+i+'.l',1)+fldText('N. item (Chart A, facoltativo)',r.itemNo,'r.'+i+'.itemNo','es. 12')+fldText('Descrizione (opzionale)',r.desc,'r.'+i+'.desc','es. Kit passeggeri')+'</div><div id="rr'+i+'"></div></div>'});
+ $('rows').innerHTML=h;update()}
+function addRow(){
+ rows.push(mk());drawRows();save();window.scrollTo(0,document.body.scrollHeight);
+ setTimeout(function(){var el=document.querySelector('#rows .card[data-row="'+(rows.length-1)+'"] input[data-p="r.'+(rows.length-1)+'.w"]');if(el)el.focus({preventScroll:true})},30)}
 function update(){
  var R=calc(base,rows),bc='',W=num(base.w),M=num(base.m),L=num(base.l),S=num(base.sta),B=num(base.bl);
  if(ok(W)&&W>0&&ok(M)&&ok(S)){var d=Math.abs(S-M/W);bc+='<div class="'+(d>1?'warn':'note')+'">STA CG inserito '+fmt(S)+' · calcolato (momento ÷ peso) '+fmt(M/W)+' · differenza '+fmt(d)+' mm'+(d>1?' — controlla i valori inseriti':'')+'</div>'}
  if(ok(W)&&W>0&&ok(L)&&ok(B)){var e=Math.abs(B-L/W);bc+='<div class="'+(e>1?'warn':'note')+'">BL CG inserito '+fmt(B)+' · calcolato (momento laterale ÷ peso) '+fmt(L/W)+' · differenza '+fmt(e)+' mm'+(e>1?' — controlla i valori inseriti':'')+'</div>'}
  if($('bc'))$('bc').innerHTML=bc;
  var f=$('fin');
- if(R.err){f.innerHTML='<div class="err">'+esc(R.err)+'</div>';rows.forEach(function(_,i){var x=$('rr'+i);if(x)x.innerHTML=''});return}
- rows.forEach(function(_,i){var s=R.steps[i],x=$('rr'+i);if(!x)return;x.innerHTML=!s?'':s.skip?'<div class="note">In attesa: correggi la variazione precedente.</div>':s.err?'<div class="err">'+esc(s.err)+'</div>':'<div class="sub">Totali dopo questa variazione</div>'+tiles(s)});
- var h='';
- if(R.stopAt>=0)h+='<div class="warn">Il risultato si ferma '+(R.last>=0?'alla variazione '+(R.last+1):'alla base')+': la variazione '+(R.stopAt+1)+' è incompleta o non valida.</div>';
- else if(R.last<0)h+='<div class="note">Nessuna variazione inserita: sono mostrati i valori della base.</div>';
- f.innerHTML=h+'<div class="big">'+tiles(R.final)+'</div>'}
-function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({base:base,rows:rows}))}catch(e){}}
-function load(){try{var raw=localStorage.getItem(STORAGE_KEY);if(!raw)return false;var d=JSON.parse(raw);if(!d||typeof d!=='object'||!d.base||!Array.isArray(d.rows))return false;var b=d.base;base={w:String(b.w==null?'':b.w),m:String(b.m==null?'':b.m),sta:String(b.sta==null?'':b.sta),l:String(b.l==null?'':b.l),bl:String(b.bl==null?'':b.bl)};rows=d.rows.filter(function(r){return r&&typeof r==='object'}).map(function(r){return{mode:(r.mode==='IN'||r.mode==='OUT')?r.mode:'',w:String(r.w==null?'':r.w),m:String(r.m==null?'':r.m),l:String(r.l==null?'':r.l)}});if(!rows.length)rows=[mk(),mk(),mk()];return true}catch(e){return false}}
-document.addEventListener('input',function(ev){var p=ev.target.getAttribute&&ev.target.getAttribute('data-p');if(!p)return;var a=p.split('.');if(a[0]==='b')base[a[1]]=ev.target.value;else rows[+a[1]][a[2]]=ev.target.value;update();save()});
-document.addEventListener('keydown',function(ev){if(ev.key!=='Enter')return;var t=ev.target;if(!t.getAttribute||!t.getAttribute('data-p'))return;ev.preventDefault();var ins=Array.prototype.slice.call(document.querySelectorAll('input[data-p]'));var k=ins.indexOf(t);if(k>=0&&k<ins.length-1)ins[k+1].focus();else if(k===ins.length-1)t.blur()});
-document.addEventListener('click',function(ev){var t=ev.target;
+ if(R.err){f.innerHTML='<div class="err">'+esc(R.err)+'</div>';rows.forEach(function(_,i){var x=$('rr'+i);if(x)x.innerHTML=''})}
+ else{
+  rows.forEach(function(_,i){var s=R.steps[i],x=$('rr'+i);if(!x)return;x.innerHTML=!s?'':s.skip?'<div class="note">In attesa: correggi la variazione precedente.</div>':s.err?'<div class="err">'+esc(s.err)+'</div>':'<div class="sub">Totali dopo questa variazione</div>'+tiles(s)});
+  var h='';
+  if(R.stopAt>=0)h+='<div class="warn">Il risultato si ferma '+(R.last>=0?'alla variazione '+(R.last+1):'alla base')+': la variazione '+(R.stopAt+1)+' è incompleta o non valida.</div>';
+  else if(R.last<0)h+='<div class="note">Nessuna variazione inserita: sono mostrati i valori della base.</div>';
+  f.innerHTML=h+'<div class="big">'+tiles(R.final)+'</div>'}
+ buildChartC(R)}
+var CC={W:2400,H:1334,oy:200,rowTop:514,rowBottom:1432,rowsPerPage:23,
+ cols:{date:[201.5,296],in:[296,356],out:[356,416],den:[416,819],lcWgt:[819,924],lcSta:[924,1029],lcLong:[1029,1182],lcBl:[1182,1287],lcLat:[1287,1439.5],ewWgt:[1439.5,1577],ewLong:[1577,1746],ewSta:[1746,1851],ewLat:[1851,2020],ewBl:[2020,2125]}};
+function ccPct(v,total){return (v/total*100).toFixed(4)+'%'}
+function ccCell(x0,x1,y0,y1,text,cls){return '<div class="cc '+cls+'" style="left:'+ccPct(x0,CC.W)+';top:'+ccPct(y0-CC.oy,CC.H)+';width:'+ccPct(x1-x0,CC.W)+';height:'+ccPct(y1-y0,CC.H)+'">'+esc(text)+'</div>'}
+function ccSigned(v){return v>0?'+'+fmt(v):fmt(v)}
+var CC_SVG=null;
+function chartCSvg(){
+ if(CC_SVG)return CC_SVG;
+ var l='',step=(CC.rowBottom-CC.rowTop)/CC.rowsPerPage,k,y;
+ for(k=1;k<CC.rowsPerPage;k++){y=(CC.rowTop+k*step).toFixed(1);l+='<line x1="201.5" y1="'+y+'" x2="2286.5" y2="'+y+'"/>'}
+ var v='';
+ [[296,322.5],[356,428.5],[416,322.5],[819,322.5],[924,380],[1028.5,380],[1182,380],[1286.5,380],[1577,380],[1746,380],[1851,380],[2020,380]].forEach(function(a){v+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+a[0]+'" y2="1432"/>'});
+ var g='<g fill="none" stroke="#141414">';
+ g+='<g stroke-width="1.8">'+l+v+'<path d="M1851 208.5V322.5 M617.5 266V322.5 M1028.5 266V322.5"/></g>';
+ g+='<rect x="201.5" y="208.5" width="2085" height="1309" stroke-width="4"/>';
+ g+='<path d="M201.5 266H1851 M819 380H2286.5 M296 428.5H416 M296 471H416 M201.5 514H2286.5" stroke-width="2.2"/>';
+ g+='<path d="M201.5 322.5H2286.5 M201.5 1432H2286.5" stroke-width="4"/>';
+ g+='<path d="M1439.5 322.5V1432 M2125 322.5V1432" stroke-width="3.2"/>';
+ g+='</g>';
+ var tx='<g fill="#141414" font-family="Arial, Helvetica, sans-serif">';
+ function T(x,y,s,txt,extra){tx+='<text x="'+x+'" y="'+y+'" font-size="'+s+'"'+(extra?' '+extra:'')+'>'+txt+'</text>'}
+ T(1026.25,242,29.5,'CHART C   EMPTY WEIGHT AND BALANCE RECORD','font-weight="700" text-anchor="middle" textLength="764" lengthAdjust="spacing"');
+ T(1859,243,29.5,'Page N°','font-weight="700"');
+ T(238,299,29.5,'MODEL','font-weight="700"');
+ T(370,299,29.5,'AW169','font-weight="700"');
+ T(653,299,29.5,'S/N','font-weight="700"');
+ T(1065,299,29.5,'REGISTRATION MARKS','font-weight="700" textLength="329" lengthAdjust="spacing"');
+ T(248.75,423,29.5,'DATE','font-weight="700" text-anchor="middle"');
+ T(356,349,25.5,'Item n°','font-weight="700" text-anchor="middle"');
+ T(356,380,25.5,'see','text-anchor="middle"');
+ T(356,411,25.5,'Chart A','text-anchor="middle"');
+ T(326,454,25.5,'IN','font-weight="700" text-anchor="middle"');
+ T(386,454,25.5,'OUT','font-weight="700" text-anchor="middle"');
+ T(326,498,25.5,'( 1 )','text-anchor="middle"');
+ T(386,498,25.5,'( 2 )','text-anchor="middle"');
+ T(617.5,423,29.5,'DENOMINATION','font-weight="700" text-anchor="middle"');
+ T(1129.25,356,29.5,'LOADING CHANGE','font-weight="700" text-anchor="middle"');
+ T(1782.25,356,29.5,'EMPTY WEIGHT, MOMENT &amp; CG','font-weight="700" text-anchor="middle"');
+ T(2205.75,452,29.5,'SIGNAT.','font-weight="700" text-anchor="middle"');
+ function sub(x,lines){lines.forEach(function(t,i){T(x,i===0?420:451,26.5,t,'font-weight="700" text-anchor="middle"')})}
+ function sub3(x,a,b,c){T(x,420,26.5,a,'font-weight="700" text-anchor="middle"');T(x,451,26.5,b,'font-weight="700" text-anchor="middle"');T(x,483,26.5,c,'font-weight="700" text-anchor="middle"')}
+ sub3(871.5,'WGT','( 3 )','( kg )');
+ sub3(976.25,'STA','CG','( mm )');
+ sub3(1105.25,'LONG','MOMENT','( kg mm )');
+ sub3(1234.25,'BL','CG','( mm )');
+ sub3(1363,'LATERAL','MOMENT','( kg mm )');
+ T(1508.25,436,26.5,'WGT','font-weight="700" text-anchor="middle"');
+ T(1508.25,467,26.5,'( kg )','font-weight="700" text-anchor="middle"');
+ sub3(1661.5,'LONG','MOMENT','( kg mm )');
+ sub3(1798.5,'STA','CG','( mm )');
+ sub3(1935.5,'LATERAL','MOMENT','( kg mm )');
+ sub3(2072.5,'BL','CG','( mm )');
+ tx+='<text x="238" y="1462" font-size="25.5"><tspan font-weight="700">Note 1</tspan><tspan dx="10">IN = installed component</tspan><tspan dx="16" font-weight="700">Note 2</tspan><tspan dx="10">OUT = removed component</tspan></text>';
+ tx+='<text x="238" y="1494" font-size="25.5"><tspan font-weight="700">Note 3</tspan><tspan dx="10">Weight of an installed component is positive (+)</tspan><tspan dx="16">Weight of a removed component is negative (-)</tspan></text>';
+ tx+='</g>';
+ CC_SVG='<svg viewBox="0 200 2400 1334" width="2400" height="1334" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><rect x="0" y="200" width="2400" height="1334" fill="#fff"/>'+g+tx+'</svg>';
+ return CC_SVG}
+function buildChartC(R){
+ var el=$('chartC');if(!el)return;
+ var valid=[];rows.forEach(function(r,i){var s=R.steps?R.steps[i]:null;if(s&&!s.skip&&!s.err&&s.w)valid.push({r:r,s:s})});
+ var per=CC.rowsPerPage,rowStep=(CC.rowBottom-CC.rowTop)/per,total=1+valid.length,pages=Math.max(1,Math.ceil(total/per));
+ var today=new Date().toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit',year:'2-digit'}),h='';
+ var warn=R.err?'<p class="warn">'+esc(R.err)+'</p>':(R.stopAt>=0?'<p class="warn">Calcolo incompleto: la variazione '+(R.stopAt+1)+' non è valida; nella Chart C sono riportate solo le righe valide.</p>':'');
+ for(var p=0;p<pages;p++){
+  var items=ccCell(1972,2282,215,262,'Pagina '+(p+1)+' di '+pages,'cc-page');
+  for(var k=0;k<per;k++){
+   var idx=p*per+k;if(idx>=total)break;
+   var y0=CC.rowTop+idx*rowStep,y1=CC.rowTop+(idx+1)*rowStep;
+   if(idx===0){
+    var W0=num(base.w),M0=num(base.m),L0=num(base.l);
+    var sta0=(ok(W0)&&W0>0&&ok(M0))?M0/W0:null;
+    var bl0=(ok(W0)&&W0>0&&ok(L0))?L0/W0:null;
+    items+=ccCell(CC.cols.den[0]+14,CC.cols.den[1]-10,y0,y1,'Base iniziale','cc-den cc-base');
+    items+=ccCell(CC.cols.ewWgt[0],CC.cols.ewWgt[1],y0,y1,fmt(ok(W0)?W0:null),'cc-num cc-r');
+    items+=ccCell(CC.cols.ewLong[0],CC.cols.ewLong[1],y0,y1,fmt(ok(M0)?M0:null),'cc-num cc-r cc-small');
+    items+=ccCell(CC.cols.ewSta[0],CC.cols.ewSta[1],y0,y1,fmt(sta0),'cc-num cc-r');
+    if(ok(L0)){items+=ccCell(CC.cols.ewLat[0],CC.cols.ewLat[1],y0,y1,fmt(L0),'cc-num cc-r cc-small');items+=ccCell(CC.cols.ewBl[0],CC.cols.ewBl[1],y0,y1,fmt(bl0),'cc-num cc-r')}
+    continue;
+   }
+   var v=valid[idx-1],r=v.r,s=v.s,sign=r.mode==='IN'?1:-1;
+   var w0=num(r.w),m0=num(r.m),l0=isMissing(r.l)?null:num(r.l);
+   var wv=sign*w0,mv=sign*m0,lv=(l0===null)?null:sign*l0;
+   var staItem=(ok(w0)&&w0!==0&&ok(m0))?m0/w0:null;
+   var blItem=(l0!==null&&ok(w0)&&w0!==0&&ok(l0))?l0/w0:null;
+   var d=r.desc||'';
+   items+=ccCell(CC.cols.date[0]+6,CC.cols.date[1]-4,y0,y1,today,'cc-date');
+   var itno=str(r.itemNo).trim(),noItem=!itno;if(noItem)itno='N° ITEM';
+   var xcls=noItem?'cc-x cc-noitem':'cc-x'+(itno.length>3?' cc-tiny':'');
+   if(r.mode==='IN')items+=ccCell(CC.cols.in[0],CC.cols.in[1],y0,y1,itno,xcls);
+   else items+=ccCell(CC.cols.out[0],CC.cols.out[1],y0,y1,itno,xcls);
+   items+=ccCell(CC.cols.den[0]+12,CC.cols.den[1]-8,y0,y1,d,'cc-den'+(d.length>28?' cc-tiny':''));
+   items+=ccCell(CC.cols.lcWgt[0],CC.cols.lcWgt[1],y0,y1,ccSigned(wv),'cc-num cc-r');
+   items+=ccCell(CC.cols.lcSta[0],CC.cols.lcSta[1],y0,y1,fmt(staItem),'cc-num cc-r');
+   items+=ccCell(CC.cols.lcLong[0],CC.cols.lcLong[1],y0,y1,ccSigned(mv),'cc-num cc-r');
+   if(lv!==null){items+=ccCell(CC.cols.lcBl[0],CC.cols.lcBl[1],y0,y1,fmt(blItem),'cc-num cc-r');items+=ccCell(CC.cols.lcLat[0],CC.cols.lcLat[1],y0,y1,ccSigned(lv),'cc-num cc-r')}
+   items+=ccCell(CC.cols.ewWgt[0],CC.cols.ewWgt[1],y0,y1,fmt(s.w),'cc-num cc-r');
+   items+=ccCell(CC.cols.ewLong[0],CC.cols.ewLong[1],y0,y1,fmt(s.m),'cc-num cc-r cc-small');
+   items+=ccCell(CC.cols.ewSta[0],CC.cols.ewSta[1],y0,y1,fmt(s.sta),'cc-num cc-r');
+   if(s.l!==null){items+=ccCell(CC.cols.ewLat[0],CC.cols.ewLat[1],y0,y1,fmt(s.l),'cc-num cc-r cc-small');items+=ccCell(CC.cols.ewBl[0],CC.cols.ewBl[1],y0,y1,fmt(s.bl),'cc-num cc-r')}
+  }
+  h+='<div class="sheetwrap"><div class="sheet">'+chartCSvg()+'<div class="cc-layer">'+items+'</div></div></div>';
+ }
+ var extra=pages>1?'<p class="note">La Chart C è divisa in '+pages+' pagine (23 righe per pagina).</p>':'';
+ el.innerHTML=warn+h+extra+'<p class="note">Modulo Chart C ricostruito per il riepilogo: S/N, REGISTRATION MARKS e SIGNAT. restano da compilare a mano. Fanno fede i documenti ufficiali.</p>';
+}
+function str(v){return String(v==null?'':v)}
+function stateObj(){return{base:base,rows:rows}}
+function normState(d){
+ if(!d||typeof d!=='object'||!d.base||!Array.isArray(d.rows))return null;
+ var b=d.base;
+ return{base:{w:str(b.w),m:str(b.m),sta:str(b.sta),l:str(b.l),bl:str(b.bl)},
+ rows:d.rows.filter(function(r){return r&&typeof r==='object'}).map(function(r){return{mode:(r.mode==='IN'||r.mode==='OUT')?r.mode:'',w:str(r.w),m:str(r.m),l:str(r.l),desc:str(r.desc),itemNo:str(r.itemNo)}})}}
+function applyState(st){base=st.base;rows=st.rows.length?st.rows:[mk()];armed=false;if(armedT)clearTimeout(armedT);var rb=$('reset');if(rb)rb.textContent='Azzera tutto';drawBase();drawRows()}
+function save(){try{localStorage.setItem(K_DRAFT,JSON.stringify(stateObj()))}catch(e){}}
+function load(){try{var raw=localStorage.getItem(K_DRAFT);if(!raw)return false;var st=normState(JSON.parse(raw));if(!st)return false;base=st.base;rows=st.rows.length?st.rows:[mk()];return true}catch(e){return false}}
+var toastT=null;
+function toast(msg){var el=$('toast');if(!el)return;el.textContent=msg;el.classList.add('on');if(toastT)clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('on')},2600)}
+function download(name,text){try{var blob=new Blob([text],{type:'application/json'});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url)},250)}catch(e){toast('Download non riuscito')}}
+function exportState(name){var data={app:'Calcolatore Chart C',tipo:'bozza',versione:1,esportata:new Date().toISOString(),base:base,rows:rows};var fn=String(name||'chartC-bozza').replace(/[^A-Za-z0-9_-]+/g,'_');download(fn+'.json',JSON.stringify(data,null,2));toast('Bozza esportata: '+fn+'.json')}
+function getSheets(){try{var a=JSON.parse(localStorage.getItem(K_SHEETS)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+function setSheets(a){try{localStorage.setItem(K_SHEETS,JSON.stringify(a))}catch(e){toast('Memoria del browser non disponibile')}}
+function nVar(rs){return(rs||[]).filter(function(r){return r&&(r.mode||!isMissing(r.w)||!isMissing(r.m)||!isMissing(r.l))}).length}
+function drawSheets(){
+ var el=$('sheetsList');if(!el)return;var a=getSheets();
+ if(!a.length){el.innerHTML='<p class="note">Nessuna scheda salvata: scrivi un nome e tocca «Salva scheda attuale».</p>';return}
+ el.innerHTML=a.map(function(s,i){return '<div class="listitem"><div><b>'+esc(s.name)+'</b><div class="note" style="margin:0">'+(s.updated?esc(new Date(s.updated).toLocaleString('it-IT')):'')+' · '+nVar(s.rows)+' variazioni</div></div><div class="tools"><button type="button" class="sec openSheet" data-i="'+i+'">Apri</button><button type="button" class="sec expSheet" data-i="'+i+'">Esporta</button><button type="button" class="sec delSheet" data-i="'+i+'">Elimina</button></div></div>'}).join('')}
+function saveCurrentSheet(){
+ var inp=$('sheetName'),name=(inp.value||'').trim();
+ if(!name){toast('Scrivi un nome per la scheda');inp.focus();return}
+ var a=getSheets(),st=JSON.parse(JSON.stringify(stateObj())),now=new Date().toISOString(),ex=-1;
+ a.forEach(function(s,i){if(String(s.name).toLowerCase()===name.toLowerCase())ex=i});
+ if(ex>=0&&!window.confirm('Esiste già «'+name+'»: sovrascriverla?'))return;
+ var rec={name:name,updated:now,base:st.base,rows:st.rows};
+ if(ex>=0)a[ex]=rec;else a.unshift(rec);
+ setSheets(a);inp.value='';drawSheets();toast(ex>=0?'Scheda aggiornata':'Scheda salvata')}
+function getItems(){try{var a=JSON.parse(localStorage.getItem(K_ITEMS)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+function setItems(a){try{localStorage.setItem(K_ITEMS,JSON.stringify(a))}catch(e){toast('Memoria del browser non disponibile')}}
+function drawItems(){
+ var el=$('itemsList');if(!el)return;var a=getItems();
+ if(!a.length){el.innerHTML='<p class="note">Nessun item salvato. Inserisci etichetta, peso e momenti e tocca «Salva item»: resterà solo su questo dispositivo.</p>';return}
+ el.innerHTML=a.map(function(it,i){return '<div class="listitem"><div><b>'+esc(it.label)+'</b><div class="note" style="margin:0">WGT '+esc(it.w)+' kg · long '+esc(it.m)+(isMissing(it.l)?'':' · lat '+esc(it.l))+'</div></div><div class="tools"><button type="button" class="sec addItemIn" data-i="'+i+'">+ IN</button><button type="button" class="sec addItemOut" data-i="'+i+'">+ OUT</button><button type="button" class="sec delItem" data-i="'+i+'">Elimina</button></div></div>'}).join('')}
+function summaryText(){
+ var R=calc(base,rows);if(R.err)return R.err;
+ var out=['Calcolatore Chart C — riepilogo ('+new Date().toLocaleString('it-IT')+')','BASE: WGT '+fmt(num(base.w))+' | MOM LONG '+fmt(num(base.m))+' | STA CG '+fmt(num(base.sta))+' | MOM LAT '+fmt(num(base.l))+' | BL CG '+fmt(num(base.bl))];
+ rows.forEach(function(r,i){var s=R.steps[i];if(!s||s.skip||s.err||!s.w)return;
+  out.push((i+1)+') '+r.mode+(r.itemNo?' | n. item '+r.itemNo:'')+' | '+(r.desc||'')+' | WGT '+fmt(num(r.w))+' | MOM LONG '+fmt(num(r.m))+(isMissing(r.l)?'':' | MOM LAT '+fmt(num(r.l)))+' => CUMULATO: WGT '+fmt(s.w)+' MOM LONG '+fmt(s.m)+' STA CG '+fmt(s.sta)+' MOM LAT '+fmt(s.l)+' BL CG '+fmt(s.bl))});
+ var F=R.final;out.push('FINALE: WGT '+fmt(F.w)+' | MOM LONG '+fmt(F.m)+' | STA CG '+fmt(F.sta)+' | MOM LAT '+fmt(F.l)+' | BL CG '+fmt(F.bl));
+ out.push('Strumento di supporto: fanno fede i documenti ufficiali.');
+ return out.join('\n')}
+function fallbackCopy(txt){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Riepilogo copiato')}catch(e){toast('Copia non riuscita')}document.body.removeChild(ta)}
+function copyText(txt){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast('Riepilogo copiato')},function(){fallbackCopy(txt)})}else fallbackCopy(txt)}
+function buildPrintSheet(){
+ var R=calc(base,rows),now=new Date().toLocaleString('it-IT');
+ var h='<div class="ph"><h1>Calcolatore Chart C — riepilogo calcolo</h1><div class="meta">Generato il '+esc(now)+' · '+esc(APP_VERSION)+'</div></div>';
+ h+='<h2>Base iniziale</h2><table><thead><tr><th>BASIC WEIGHT kg</th><th>BASIC LONG MOMENT kg·mm</th><th>BASIC STA CG mm</th><th>BASIC LATERAL MOMENT kg·mm</th><th>BASIC BL CG mm</th></tr></thead><tbody><tr><td>'+fmt(num(base.w))+'</td><td>'+fmt(num(base.m))+'</td><td>'+fmt(num(base.sta))+'</td><td>'+fmt(num(base.l))+'</td><td>'+fmt(num(base.bl))+'</td></tr></tbody></table>';
+ h+='<h2>Variazioni</h2><table><thead><tr><th>#</th><th>Tipo</th><th>N. item</th><th>Descrizione</th><th>WGT kg</th><th>Mom. long.</th><th>Mom. lat.</th><th>Peso cum.</th><th>Mom. long. cum.</th><th>STA CG cum.</th><th>Mom. lat. cum.</th><th>BL CG cum.</th></tr></thead><tbody>';
+ if(R.err){h+='<tr><td colspan="12">'+esc(R.err)+'</td></tr>'}
+ else{
+  var any=false;
+  rows.forEach(function(r,i){var s=R.steps[i];if(!s||s.skip||s.err||!s.w)return;any=true;h+='<tr><td>'+(i+1)+'</td><td>'+r.mode+'</td><td>'+esc(str(r.itemNo).trim())+'</td><td class="desc">'+esc(r.desc||'')+'</td><td>'+fmt(num(r.w))+'</td><td>'+fmt(num(r.m))+'</td><td>'+fmt(num(r.l))+'</td><td>'+fmt(s.w)+'</td><td>'+fmt(s.m)+'</td><td>'+fmt(s.sta)+'</td><td>'+fmt(s.l)+'</td><td>'+fmt(s.bl)+'</td></tr>'});
+  if(!any)h+='<tr><td colspan="12">Nessuna variazione valida: vale solo la base.</td></tr>'}
+ h+='</tbody></table>';
+ if(R.err){h+='<p><b>Errore:</b> '+esc(R.err)+'</p>'}
+ else{
+  if(R.stopAt>=0)h+='<p><b>Calcolo incompleto:</b> la variazione '+(R.stopAt+1)+' è incompleta o non valida.</p>';
+  var F=R.final;
+  h+='<h2>Risultato finale</h2><table><thead><tr><th>Peso (WGT) kg</th><th>Momento long. kg·mm</th><th>STA CG mm</th><th>Momento lat. kg·mm</th><th>BL CG mm</th></tr></thead><tbody><tr><td>'+fmt(F.w)+'</td><td>'+fmt(F.m)+'</td><td>'+fmt(F.sta)+'</td><td>'+fmt(F.l)+'</td><td>'+fmt(F.bl)+'</td></tr></tbody></table>';
+ }
+ h+='<div class="disc">Strumento di supporto: fanno fede i documenti ufficiali (Chart C, Form A, RFM). Documento generato localmente dal dispositivo; verifica i dati prima dell\'uso operativo.</div>';
+ $('printSheet').innerHTML=h}
+function drawGuide(){
+ var gb={w:'2500',m:'11000000',sta:'4400',l:'0',bl:'0'};
+ var gr=[{mode:'IN',w:'50',m:'230000',l:'',desc:''},{mode:'OUT',w:'20',m:'80000',l:'',desc:''}];
+ var R=calc(gb,gr);if(R.err)return;var s1=R.steps[0],s2=R.steps[1],F=R.final;
+ function set(id,html){var el=$(id);if(el)el.innerHTML=html}
+ set('gS1','<div class="res"><div class="t">Peso cumulato kg<b>'+fmt(s1.w)+'</b></div><div class="t">Mom. long. cumulato kg·mm<b>'+fmt(s1.m)+'</b></div><div class="t">STA CG mm<b>'+fmt(s1.sta)+'</b></div><div class="t">BL CG mm<b>'+fmt(s1.bl)+'</b></div></div>');
+ set('gS2','<div class="res"><div class="t">Peso cumulato kg<b>'+fmt(s2.w)+'</b></div><div class="t">Mom. long. cumulato kg·mm<b>'+fmt(s2.m)+'</b></div><div class="t">STA CG mm<b>'+fmt(s2.sta)+'</b></div><div class="t">BL CG mm<b>'+fmt(s2.bl)+'</b></div></div>');
+ set('gF','<div class="res"><div class="t">Peso (WGT) kg<b>'+fmt(F.w)+'</b></div><div class="t">Momento long. kg·mm<b>'+fmt(F.m)+'</b></div><div class="t">STA CG mm<b>'+fmt(F.sta)+'</b></div><div class="t">BL CG mm<b>'+fmt(F.bl)+'</b></div></div>')}
+function switchTab(name){
+ var isCalc=name!=='guida';
+ $('viewCalc').style.display=isCalc?'':'none';$('viewGuida').style.display=isCalc?'none':'';
+ Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(b){var on=b.getAttribute('data-tab')===name;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
+ window.scrollTo(0,0)}
+function netState(){var el=$('netState');if(!el)return;var on=navigator.onLine!==false;el.textContent=on?'● Online':'● Offline — i dati restano sul dispositivo';el.className='pill '+(on?'online':'offline')}
+
+document.addEventListener('input',function(ev){
+ var t=ev.target;if(!t.getAttribute)return;var p=t.getAttribute('data-p');if(!p)return;var a=p.split('.');
+ if(a[0]==='b')base[a[1]]=t.value;else if(a[0]==='r')rows[+a[1]][a[2]]=t.value;else return;
+ update();save()});
+document.addEventListener('keydown',function(ev){
+ if(ev.key!=='Enter')return;var t=ev.target;if(!t.getAttribute||!t.getAttribute('data-p'))return;ev.preventDefault();
+ var p=t.getAttribute('data-p');var dm=/^r\.(\d+)\.desc$/.exec(p);
+ if(dm&&+dm[1]===rows.length-1){addRow();return}
+ var ins=Array.prototype.slice.call(document.querySelectorAll('#viewCalc input[data-p]'));var k=ins.indexOf(t);
+ if(k>=0&&k<ins.length-1)ins[k+1].focus();else t.blur()});
+document.addEventListener('click',function(ev){
+ var t=ev.target;if(!t||t.tagName!=='BUTTON'&&!t.classList.contains('pm'))return;
  if(t.classList.contains('pm')){var i=t.previousElementSibling;i.value=i.value.charAt(0)==='-'?i.value.slice(1):'-'+i.value;i.dispatchEvent(new Event('input',{bubbles:true}));return}
- if(t.hasAttribute('data-m')){var ri=+t.getAttribute('data-i');rows[ri].mode=t.getAttribute('data-m');Array.prototype.forEach.call(t.parentElement.querySelectorAll('button[data-m]'),function(btn){var on=btn.getAttribute('data-m')===rows[ri].mode;btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on?'true':'false')});update();save();return}
- if(t.classList.contains('del')){rows.splice(+t.getAttribute('data-i'),1);if(!rows.length)rows.push(mk());drawRows();save();return}
- if(t.id==='add'){rows.push(mk());drawRows();save();window.scrollTo(0,document.body.scrollHeight);return}
- if(t.id==='reset'){if(!armed){armed=true;t.textContent='Sicuro? Tocca di nuovo per cancellare tutto';return}armed=false;t.textContent='Azzera tutto';base={w:'',m:'',sta:'',l:'',bl:''};rows=[mk(),mk(),mk()];try{localStorage.removeItem(STORAGE_KEY)}catch(e){}drawBase();drawRows()}});
-load();drawBase();drawRows();
+ if(t.classList.contains('tab')){switchTab(t.getAttribute('data-tab'));return}
+ if(t.hasAttribute('data-m')){var ri=+t.getAttribute('data-i');rows[ri].mode=t.getAttribute('data-m');
+  Array.prototype.forEach.call(t.parentElement.querySelectorAll('button[data-m]'),function(btn){var on=btn.getAttribute('data-m')===rows[ri].mode;btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on?'true':'false')});
+  var card=t.closest?t.closest('.card'):null;if(card){card.classList.toggle('row-in',rows[ri].mode==='IN');card.classList.toggle('row-out',rows[ri].mode==='OUT')}
+  update();save();return}
+ if(t.classList.contains('mv')){var i=+t.getAttribute('data-i'),j=t.getAttribute('data-dir')==='up'?i-1:i+1;if(j<0||j>=rows.length)return;var tmp=rows[i];rows[i]=rows[j];rows[j]=tmp;drawRows();save();return}
+ if(t.classList.contains('dup')){var i=+t.getAttribute('data-i'),r=rows[i];rows.splice(i+1,0,{mode:r.mode,w:r.w,m:r.m,l:r.l,desc:r.desc,itemNo:r.itemNo});drawRows();save();toast('Variazione duplicata');return}
+ if(t.classList.contains('del')){
+  var i=+t.getAttribute('data-i'),r=rows[i];
+  var filled=r&&(r.mode||!isMissing(r.w)||!isMissing(r.m)||!isMissing(r.l)||!isMissing(r.desc));
+  if(filled&&t.getAttribute('data-arm')!=='1'){t.setAttribute('data-arm','1');t.textContent='Sicuro?';t.classList.add('armed');
+   setTimeout(function(){if(t.getAttribute('data-arm')==='1'){t.removeAttribute('data-arm');t.textContent='Elimina';t.classList.remove('armed')}},3500);return}
+  rows.splice(i,1);if(!rows.length)rows.push(mk());drawRows();save();return}
+ if(t.id==='add'){addRow();return}
+ if(t.id==='reset'){
+  if(!armed){armed=true;t.textContent='Sicuro? Tocca di nuovo per cancellare tutto';armedT=setTimeout(function(){armed=false;t.textContent='Azzera tutto'},3500);return}
+  armed=false;if(armedT)clearTimeout(armedT);t.textContent='Azzera tutto';base=mkFive();rows=[mk()];
+  try{localStorage.removeItem(K_DRAFT)}catch(e){}
+  drawBase();drawRows();toast('Bozza azzerata (le schede salvate restano)');return}
+ if(t.id==='expDraft'){exportState('chartC-bozza');return}
+ if(t.id==='impBtn'){$('impFile').click();return}
+ if(t.id==='copySum'){copyText(summaryText());return}
+ if(t.id==='print'){buildPrintSheet();window.print();return}
+ if(t.id==='saveSheet'){saveCurrentSheet();return}
+ if(t.classList.contains('openSheet')){var a=getSheets(),s=a[+t.getAttribute('data-i')];if(!s)return;var st=normState(s);if(!st)return;applyState(st);save();toast('Scheda «'+s.name+'» aperta');window.scrollTo(0,0);return}
+ if(t.classList.contains('expSheet')){var a=getSheets(),s=a[+t.getAttribute('data-i')];if(s)exportState(s.name);return}
+ if(t.classList.contains('delSheet')){var i=+t.getAttribute('data-i'),a=getSheets(),s=a[i];if(!s)return;if(!window.confirm('Eliminare la scheda «'+s.name+'»?'))return;a.splice(i,1);setSheets(a);drawSheets();toast('Scheda eliminata');return}
+ if(t.id==='saveItem'){
+  var lab=($('itLabel').value||'').trim(),w=($('itW').value||'').trim(),m=($('itM').value||'').trim(),l=($('itL').value||'').trim();
+  if(!lab){toast('Scrivi l\'etichetta dell\'item');return}
+  if(isMissing(w)||!ok(num(w))){toast('Peso (WGT) non valido');return}
+  if(isMissing(m)||!ok(num(m))){toast('Momento longitudinale non valido');return}
+  if(!isMissing(l)&&!ok(num(l))){toast('Momento laterale non valido');return}
+  var a=getItems();
+  if(a.some(function(x){return String(x.label).toLowerCase()===lab.toLowerCase()})){if(!window.confirm('Item «'+lab+'» già presente: sostituirlo?'))return;a=a.filter(function(x){return String(x.label).toLowerCase()!==lab.toLowerCase()})}
+  a.unshift({label:lab,w:w,m:m,l:l});setItems(a);
+  $('itLabel').value='';$('itW').value='';$('itM').value='';$('itL').value='';
+  drawItems();toast('Item salvato in locale');return}
+ if(t.classList.contains('addItemIn')||t.classList.contains('addItemOut')){
+  var mode=t.classList.contains('addItemIn')?'IN':'OUT';var a=getItems(),it=a[+t.getAttribute('data-i')];if(!it)return;
+  rows.push({mode:mode,w:it.w,m:it.m,l:it.l||'',desc:it.label});drawRows();save();toast('Item «'+it.label+'» aggiunto come '+(mode)+' (variazione '+rows.length+')');
+  var elc=document.querySelector('#rows .card[data-row="'+(rows.length-1)+'"]');if(elc)elc.scrollIntoView({behavior:'smooth',block:'center'});return}
+ if(t.classList.contains('delItem')){
+  var a=getItems(),it=a[+t.getAttribute('data-i')];if(!it)return;if(!window.confirm('Eliminare l\'item «'+it.label+'» dalla libreria locale?'))return;a.splice(+t.getAttribute('data-i'),1);setItems(a);drawItems();return}
+ if(t.id==='tryExample'){
+  base={w:'2500',m:'11000000',sta:'4400',l:'0',bl:'0'};
+  rows=[{mode:'IN',w:'50',m:'230000',l:'',desc:'Esempio guida — IN item A (fittizio)',itemNo:''},{mode:'OUT',w:'20',m:'80000',l:'',desc:'Esempio guida — OUT item B (fittizio)',itemNo:''}];
+  drawBase();drawRows();save();switchTab('calc');toast('Esempio fittizio caricato nel calcolatore');return}
+});
+load();drawBase();drawRows();drawSheets();drawItems();drawGuide();netState();
+var fi=$('impFile');if(fi)fi.addEventListener('change',function(){
+ var f=this.files&&this.files[0];if(!f)return;var rd=new FileReader();
+ rd.onload=function(){try{var st=normState(JSON.parse(rd.result));if(!st){toast('File non valido');return}applyState(st);save();toast('Bozza importata')}catch(e){toast('File non valido')}};
+ rd.readAsText(f);this.value=''});
+window.addEventListener('online',netState);window.addEventListener('offline',netState);
+if(location.hash==='#guida')switchTab('guida');
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(function(){})})}
 </script></body></html>
