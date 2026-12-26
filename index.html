@@ -68,6 +68,7 @@ button:disabled{opacity:.4}
 .cc-small{font-size:0.76cqw}
 .cc-noitem{font-size:0.64cqw;font-weight:700;color:#5a6b8c}
 .cc-page{justify-content:flex-start;padding-left:0.5cqw;font-size:0.95cqw}
+.ccv-tabs,.ccv-hint{display:none}
 .only-m{display:none}
 .mc{display:none;margin-top:8px}
 .mc-page{border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--card)}
@@ -95,7 +96,16 @@ button:disabled{opacity:.4}
 .mc-kv b{display:block;font-size:13px;line-height:1.3;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 @media (max-width:799px),(hover:none) and (pointer:coarse){
  .sheetwrap{display:none}
- .mc{display:block}
+ .mc{display:none}
+ .ccv-tabs{display:flex;gap:6px;margin:10px 0 0}
+ .ccv{flex:1;min-height:42px;padding:8px 6px;border:2px solid var(--input-border);border-radius:8px;background:var(--card);color:var(--text);font-size:13.5px;font-weight:700}
+ .ccv.on{background:var(--primary);border-color:var(--primary);color:#fff}
+ .ccv-hint{display:block;margin:8px 0 0}
+ .ccv-sheet .sheetwrap{display:block;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+ .ccv-sheet .sheet{width:1200px;min-width:1200px;margin-left:-100px}
+ .ccv-sheet .ccv-hint{display:block}
+ .ccv-cards .mc{display:block}
+ .ccv-cards .ccv-hint{display:none}
  .only-m{display:inline}
 }
 .example{background:var(--tile);border-radius:8px;padding:10px 12px;margin:8px 0;font-size:14px}
@@ -122,7 +132,7 @@ ul.bullets li{margin:3px 0}
 }
 </style></head><body>
 <div id="appui">
-<div class="topbar"><span class="pill" id="verPill" title="Versione dell'app">v2.1</span><span class="pill" id="netState" aria-live="polite">● Online</span></div>
+<div class="topbar"><span class="pill" id="verPill" title="Versione dell'app">v2.2</span><span class="pill" id="netState" aria-live="polite">● Online</span></div>
 <h1>Calcolatore Chart C</h1>
 <p class="help">Pesi, momenti e baricentri con variazioni IN/OUT. Strumento di supporto: fanno fede i documenti ufficiali.</p>
 <div class="tabs" role="tablist"><button type="button" class="tab on" data-tab="calc" role="tab" aria-selected="true">Calcolatore</button><button type="button" class="tab" data-tab="guida" role="tab" aria-selected="false">Guida Chart C</button></div>
@@ -137,7 +147,7 @@ ul.bullets li{margin:3px 0}
 
 <div class="card" style="margin-top:18px"><h2>3 · Risultati</h2><p class="help">Trascrivi questi valori nella stessa riga della Chart C ufficiale, sezione BASIC WEIGHT, MOMENT &amp; COG.</p><div id="fin" aria-live="polite"></div></div>
 
-<div class="card"><h2>4 · Riepilogo — Chart C compilata</h2><p class="help">Modulo Chart C ricostruito con i campi inseriti: prima riga = base iniziale, poi una riga per ogni variazione valida (IN/OUT, descrizione, carico, pesi/momenti/CG cumulativi). Se le righe non entrano in una pagina, la Chart C continua nella pagina successiva.</p><div id="chartC"></div></div>
+<div class="card"><h2>4 · Riepilogo — Chart C compilata</h2><p class="help">Modulo Chart C ricostruito con i campi inseriti: prima riga = base iniziale, poi una riga per ogni variazione valida (IN/OUT, descrizione, carico, pesi/momenti/CG cumulativi). Se le righe non entrano in una pagina, la Chart C continua nella pagina successiva. Da telefono puoi vedere il modulo scorrevole in orizzontale oppure le schede leggibili.</p><div id="chartC"></div></div>
 
 <div class="card"><h2>5 · Salva, esporta, stampa</h2>
 <div class="grid">
@@ -222,7 +232,7 @@ ul.bullets li{margin:3px 0}
 </div>
 <div id="printSheet"></div>
 <script>
-var LIMIT=1e9,APP_VERSION='v2.1';
+var LIMIT=1e9,APP_VERSION='v2.2';
 var K_DRAFT='chartC_bozza_v1',K_SHEETS='chartC_schede_v1',K_ITEMS='chartC_items_v1';
 function num(s){
  s=String(s==null?'':s).replace(/[\u00a0\u202f\u2009\u2007 ]/g,'').replace(/[\u2212\u2013]/g,'-').trim();
@@ -368,6 +378,13 @@ function chartCSvg(){
  tx+='</g>';
  CC_SVG='<svg viewBox="0 200 2400 1334" width="2400" height="1334" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><rect x="0" y="200" width="2400" height="1334" fill="#fff"/>'+g+tx+'</svg>';
  return CC_SVG}
+var ccView='sheet';
+function setCcView(v){
+ ccView=v==='cards'?'cards':'sheet';
+ var el=$('chartC');if(!el)return;
+ el.classList.toggle('ccv-sheet',ccView==='sheet');el.classList.toggle('ccv-cards',ccView==='cards');
+ var bs=el.querySelectorAll('.ccv');for(var i=0;i<bs.length;i++){var on=bs[i].getAttribute('data-view')===ccView;bs[i].classList.toggle('on',on);bs[i].setAttribute('aria-pressed',on?'true':'false')}
+}
 function mcKV(k,v,cls){return '<div class="mc-kv'+(cls?' '+cls:'')+'"><span>'+esc(k)+'</span><b>'+esc(v)+'</b></div>'}
 function buildChartC(R){
  var el=$('chartC');if(!el)return;
@@ -439,7 +456,9 @@ function buildChartC(R){
   mh+='<div class="mc-page"><div class="mc-top"><b>CHART C — EMPTY WEIGHT AND BALANCE RECORD</b><span>Pagina '+(p+1)+' di '+pages+'</span></div>'+mrows+'</div>';
  }
  var extra=pages>1?'<p class="note">La Chart C è divisa in '+pages+' pagine (23 righe per pagina).</p>':'';
- el.innerHTML=warn+'<div class="mc">'+mh+'</div>'+h+extra+'<p class="note">Modulo Chart C ricostruito per il riepilogo: S/N, REGISTRATION MARKS e SIGNAT. restano da compilare a mano. Fanno fede i documenti ufficiali.<span class="only-m"> Su telefono i campi sono disposti in schede, con le stesse voci del modulo.</span></p>';
+ var tabs='<div class="ccv-tabs" role="group" aria-label="Vista del riepilogo Chart C"><button type="button" class="ccv'+(ccView==='sheet'?' on':'')+'" data-view="sheet" aria-pressed="'+(ccView==='sheet')+'">Modulo Chart C</button><button type="button" class="ccv'+(ccView==='cards'?' on':'')+'" data-view="cards" aria-pressed="'+(ccView==='cards')+'">Schede leggibili</button></div><p class="note ccv-hint">Scorri il modulo in orizzontale per vedere tutte le colonne; puoi anche allargare con due dita.</p>';
+ el.className='ccv-'+ccView;
+ el.innerHTML=warn+tabs+'<div class="mc">'+mh+'</div>'+h+extra+'<p class="note">Modulo Chart C ricostruito per il riepilogo: S/N, REGISTRATION MARKS e SIGNAT. restano da compilare a mano. Fanno fede i documenti ufficiali.<span class="only-m"> Da telefono puoi scegliere tra «Modulo Chart C» (scorrevole) e «Schede leggibili».</span></p>';
 }
 function str(v){return String(v==null?'':v)}
 function stateObj(){return{base:base,rows:rows}}
@@ -698,6 +717,7 @@ document.addEventListener('click',function(ev){
  var t=ev.target;if(!t||t.tagName!=='BUTTON'&&!t.classList.contains('pm'))return;
  if(t.classList.contains('pm')){var i=t.previousElementSibling;i.value=i.value.charAt(0)==='-'?i.value.slice(1):'-'+i.value;i.dispatchEvent(new Event('input',{bubbles:true}));return}
  if(t.classList.contains('tab')){switchTab(t.getAttribute('data-tab'));return}
+ if(t.classList.contains('ccv')){setCcView(t.getAttribute('data-view'));return}
  if(t.hasAttribute('data-m')){var ri=+t.getAttribute('data-i');rows[ri].mode=t.getAttribute('data-m');
   Array.prototype.forEach.call(t.parentElement.querySelectorAll('button[data-m]'),function(btn){var on=btn.getAttribute('data-m')===rows[ri].mode;btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on?'true':'false')});
   var card=t.closest?t.closest('.card'):null;if(card){card.classList.toggle('row-in',rows[ri].mode==='IN');card.classList.toggle('row-out',rows[ri].mode==='OUT')}
